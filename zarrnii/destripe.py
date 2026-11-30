@@ -1,16 +1,10 @@
-"""Patch-based destriping, updated to more closely match the MATLAB implementation.
+"""Slice-wise MATLAB destriping for lazy ZarrNii / Dask pipelines.
 
-Main MATLAB-matching choices here:
-- Integer input is converted using MATLAB-like im2double semantics
-  (uint16 -> /65535, uint8 -> /255), NOT divided by image max.
-- MATLAB-like imadjust default is approximated using 1%/99% stretch limits.
-- Patch extraction uses 50% overlap and +Y/+X zero padding.
-- Patch merging uses max intensity in overlapping regions.
-- bwareaopen is approximated with 8-connected remove_small_objects.
-
-Note:
-- phasecong is kept as your existing Python translation and is not further adjusted here.
-- imguidedfilter is approximated with a standard guided filter implementation.
+The default method ports reference_matlab/our_method_v2.m: 50% overlapping
+patches, directional median / guided filtering, phase-congruency protection,
+maximum fusion, and full-slice Fourier refinement. Patches are streamed to
+bound patch working memory. Each task still needs one full XY slice.
+The earlier approximation is available explicitly as method="legacy".
 """
 
 from __future__ import annotations
@@ -19,9 +13,10 @@ from typing import Dict, Tuple
 
 import dask.array as da
 import numpy as np
-from scipy.ndimage import binary_fill_holes, median_filter, uniform_filter, zoom
+from scipy.ndimage import binary_fill_holes, median_filter, uniform_filter
+from scipy.ndimage import label, binary_dilation as ndi_binary_dilation
+from scipy.fft import fft2, ifft2, fftshift, ifftshift
 from skimage.morphology import binary_dilation, disk, remove_small_objects
-from skimage.transform import resize
 
 # -------------------------------------------------------------------------
 # MATLAB-like helpers
@@ -114,7 +109,7 @@ def matlab_imadjust_default(img: np.ndarray) -> np.ndarray:
     return J.astype(np.float32)
 
 
-def matlab_resize(img: np.ndarray, out_shape: tuple[int, int]) -> np.ndarray:
+def _legacy_resize(img: np.ndarray, out_shape: tuple[int, int]) -> np.ndarray:
     """Approximate MATLAB imresize default bicubic behavior.
 
     For test stability this uses a small NumPy nearest-neighbour fallback rather
@@ -439,7 +434,7 @@ def upsample_grid(
 # -------------------------------------------------------------------------
 
 
-def destripe_block(
+def _legacy_destripe_block(
     block: np.ndarray,
     *,
     bg_thresh: float = 0.004,
@@ -570,7 +565,7 @@ def destripe_block(
         II = I + D1
 
         # MATLAB: [phaseCongruency,orientation]=phasecong(imresize(D0,[512,512]));
-        D0_resize = matlab_resize(D0, (int(phase_size), int(phase_size)))
+        D0_resize = _legacy_resize(D0, (int(phase_size), int(phase_size)))
         phaseCongruency, orientation = phasecong(D0_resize)
 
         # MATLAB:
@@ -609,7 +604,7 @@ def destripe_block(
         pc = np.clip(pc, 0.0, 1.0).astype(np.float32)
 
         # MATLAB: pc = imresize(pc,size(II));
-        pc = matlab_resize(pc, II.shape)
+        pc = _legacy_resize(pc, II.shape)
 
         # MATLAB:
         # Y1 = D0.*(1-pc);
@@ -675,6 +670,287 @@ def destripe_block(
 # -------------------------------------------------------------------------
 
 
+def _cubic(x):
+    """MATLAB's Keys cubic convolution kernel (a=-0.5)."""
+    x = np.abs(x)
+    return np.where(
+        x <= 1,
+        1.5 * x**3 - 2.5 * x**2 + 1,
+        np.where(x <= 2, -0.5 * x**3 + 2.5 * x**2 - 4 * x + 2, 0),
+    )
+
+
+def matlab_resize(img: np.ndarray, out_shape: tuple[int, int]) -> np.ndarray:
+    """Separable bicubic resize with antialiasing and symmetric extension.
+
+    Pixel centers and downsampling kernel widening follow MATLAB imresize.
+    Values are not clipped: MATLAB's double bicubic output can overshoot.
+    """
+    arr = np.asarray(img, dtype=np.float64)
+    if arr.ndim != 2 or len(out_shape) != 2 or min(out_shape) < 1:
+        raise ValueError("Expected 2D image and positive out_shape")
+    for axis, target in enumerate(out_shape):
+        source = arr.shape[axis]
+        if target == source:
+            continue
+        scale = target / source
+        width = 4 / min(scale, 1)
+        centers = (np.arange(target) + 0.5) / scale - 0.5
+        left = np.floor(centers - width / 2).astype(int)
+        indices = left[:, None] + np.arange(int(np.ceil(width)) + 2)
+        distance = centers[:, None] - indices
+        weights = _cubic(distance * min(scale, 1)) * min(scale, 1)
+        weights /= weights.sum(axis=1, keepdims=True)
+        # Half-sample symmetric boundary: ... b a | a b ... | b a ...
+        indices %= 2 * source
+        indices = np.where(indices < source, indices, 2 * source - 1 - indices)
+        moved = np.moveaxis(arr, axis, 0)
+        arr = np.moveaxis(np.einsum("ij,ijk->ik", weights, moved[indices]), 0, axis)
+    return arr
+
+
+def frequency_refine(
+    original,
+    aggressive,
+    *,
+    stripe_angles=(-15.0, 0.0, 15.0),
+    angular_sigma=6.0,
+    min_frequency=0.015,
+    max_frequency=0.45,
+    gain=1.2,
+    pad_fraction=0.125,
+):
+    """Port frequencyRefine, including MATLAB's Fourier angle convention.
+
+    stripe_angles describes stripe direction; the spectral mask is perpendicular
+    to it. Zero degrees denotes stripes along the X axis (horizontal lines).
+    """
+    if angular_sigma <= 0 or min_frequency <= 0 or max_frequency <= 0:
+        raise ValueError("Frequency widths must be positive")
+    if pad_fraction < 0:
+        raise ValueError("pad_fraction must be nonnegative")
+    original = np.asarray(original, dtype=np.float32)
+    aggressive = np.asarray(aggressive, dtype=np.float32)
+    pad = max(32, int(np.floor(min(original.shape) * pad_fraction + 0.5)))
+    candidate = np.pad(original - aggressive, pad, mode="symmetric")
+    rows, cols = candidate.shape
+    fy = (np.arange(-(rows // 2), (rows + 1) // 2) / rows).astype(np.float32)
+    fx = (np.arange(-(cols // 2), (cols + 1) // 2) / cols).astype(np.float32)
+    radius = np.hypot(fy[:, None], fx[None, :])
+    angle = np.rad2deg(np.arctan2(fy[:, None], fx[None, :]))
+    angular = np.zeros_like(radius)
+    for target in stripe_angles:
+        distance = np.abs((angle - target) % 180 - 90)
+        angular = np.maximum(angular, np.exp(-0.5 * (distance / angular_sigma) ** 2))
+    mask = angular * (1 - np.exp(-((radius / min_frequency) ** 4)))
+    mask *= np.exp(-((radius / max_frequency) ** 12))
+    stripe = ifft2(ifftshift(fftshift(fft2(candidate)) * mask)).real
+    stripe = stripe[pad : pad + original.shape[0], pad : pad + original.shape[1]]
+    return np.clip(original - gain * stripe, 0, 1).astype(np.float32)
+
+
+def _validate_matlab_parameters(
+    patch_size,
+    med_size,
+    phase_size,
+    guided_neighborhood,
+    guided_smoothing,
+    min_obj_size,
+):
+    for name, value, minimum in [
+        ("patch_size", patch_size, 2),
+        ("med_size", med_size, 1),
+        ("phase_size", phase_size, 2),
+        ("guided_neighborhood", guided_neighborhood, 1),
+        ("min_obj_size", min_obj_size, 1),
+    ]:
+        if not isinstance(value, (int, np.integer)) or value < minimum:
+            raise ValueError(f"{name} must be an integer >= {minimum}")
+    if patch_size % 2 or phase_size % 2:
+        raise ValueError("patch_size and phase_size must be even for the MATLAB grid")
+    if guided_smoothing <= 0:
+        raise ValueError("guided_smoothing must be positive")
+
+
+def destripe_block(
+    block,
+    *,
+    bg_thresh=0.004,
+    patch_size=1024,
+    factor=None,
+    diff_thresh=0.2,
+    med_size=None,
+    med_size_min=None,
+    med_size_max=None,
+    phase_size=512,
+    ori_target_deg=90.0,
+    ori_tol_deg=0.0,
+    guided_neighborhood=None,
+    guided_smoothing=None,
+    min_obj_size=None,
+    post_preserve_detail=True,
+    post_med_size=5,
+    post_eps=0.001,
+    return_adjusted_float=False,
+    computing_meta=False,
+    method="matlab",
+    stripe_angles=(-15.0, 0.0, 15.0),
+    angular_sigma=6.0,
+    min_frequency=0.015,
+    max_frequency=0.45,
+    gain=1.2,
+    pad_fraction=0.125,
+):
+    """Destripe a plane, preserving its shape and (by default) dtype.
+
+    method='matlab' uses the newest self-contained MATLAB reference. Integer
+    images are normalized by their dtype range; floats must already be in [0,1].
+    return_adjusted_float=True returns normalized float32, without contrast
+    stretching in the MATLAB method. Legacy-only post_* arguments are ignored
+    by the MATLAB method. factor is deprecated and only used by legacy mode.
+    """
+    if method not in ("matlab", "legacy"):
+        raise ValueError("method must be 'matlab' or 'legacy'")
+    if method == "legacy":
+        return _legacy_destripe_block(
+            block,
+            bg_thresh=bg_thresh,
+            patch_size=patch_size,
+            factor=factor,
+            diff_thresh=diff_thresh,
+            med_size=61 if med_size is None else med_size,
+            med_size_min=med_size_min,
+            med_size_max=med_size_max,
+            phase_size=phase_size,
+            ori_target_deg=ori_target_deg,
+            ori_tol_deg=ori_tol_deg,
+            guided_neighborhood=(
+                35 if guided_neighborhood is None else guided_neighborhood
+            ),
+            guided_smoothing=0.01 if guided_smoothing is None else guided_smoothing,
+            min_obj_size=50 if min_obj_size is None else min_obj_size,
+            post_preserve_detail=post_preserve_detail,
+            post_med_size=post_med_size,
+            post_eps=post_eps,
+            return_adjusted_float=return_adjusted_float,
+            computing_meta=computing_meta,
+        )
+    arr = np.asarray(block)
+    out_dtype = np.float32 if return_adjusted_float else arr.dtype
+    if computing_meta or arr.size == 0:
+        return np.empty(arr.shape, dtype=out_dtype)
+    # Never squeeze spatial singleton axes (e.g. Y=1).
+    if arr.ndim < 2 or any(n != 1 for n in arr.shape[:-2]):
+        raise ValueError(
+            f"Expected one XY plane with singleton leading axes, got {arr.shape}"
+        )
+    plane = arr.reshape(arr.shape[-2:])
+    patch_size = 1024 if patch_size is None else patch_size
+    med_size = 31 if med_size is None else med_size
+    if med_size_max is not None:
+        med_size = med_size_max
+    elif med_size_min is not None:
+        med_size = max(med_size, med_size_min)
+    guided_neighborhood = 35 if guided_neighborhood is None else guided_neighborhood
+    guided_smoothing = 0.001 if guided_smoothing is None else guided_smoothing
+    min_obj_size = 30 if min_obj_size is None else min_obj_size
+    _validate_matlab_parameters(
+        patch_size,
+        med_size,
+        phase_size,
+        guided_neighborhood,
+        guided_smoothing,
+        min_obj_size,
+    )
+    if diff_thresh < 0 or ori_tol_deg < 0:
+        raise ValueError("diff_thresh and ori_tol_deg must be nonnegative")
+    original = np.nan_to_num(plane.astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+    integer = np.issubdtype(arr.dtype, np.integer)
+    if integer:
+        limits = np.iinfo(arr.dtype)
+        original = (original - limits.min) / (float(limits.max) - float(limits.min))
+    elif not np.issubdtype(arr.dtype, np.bool_):
+        if original.min() < 0 or original.max() > 1:
+            raise ValueError("Floating input must be normalized to [0, 1]")
+    rows, cols = original.shape
+    stride = patch_size // 2
+    padded_shape = tuple(
+        max(patch_size, int(np.ceil((n - patch_size) / stride)) * stride + patch_size)
+        for n in (rows, cols)
+    )
+    padded = np.zeros(padded_shape, dtype=np.float64)
+    padded[:rows, :cols] = original
+    background = np.zeros(padded_shape, dtype=bool)
+    background[:rows, :cols] = original < bg_thresh
+    merged = np.zeros(padded_shape, dtype=np.float64)
+    for y in range(0, padded_shape[0] - patch_size + 1, stride):
+        for x in range(0, padded_shape[1] - patch_size + 1, stride):
+            region = np.s_[y : y + patch_size, x : x + patch_size]
+            image = padded[region]
+            bg = ndi_binary_dilation(background[region], structure=disk(1))
+            base = median_filter(image, size=(med_size, 1), mode="constant", cval=0.0)
+            # Self-guided MATLAB imguidedfilter; retain double precision here.
+            mean = uniform_filter(base, size=guided_neighborhood, mode="nearest")
+            variance = (
+                uniform_filter(base * base, size=guided_neighborhood, mode="nearest")
+                - mean * mean
+            )
+            a = variance / (variance + guided_smoothing)
+            b = mean * (1 - a)
+            base = uniform_filter(
+                a, size=guided_neighborhood, mode="nearest"
+            ) * base + uniform_filter(b, size=guided_neighborhood, mode="nearest")
+            detail = image - base
+            base = base + detail * bg
+            detail = detail * ~bg
+            weak = np.where((np.abs(detail) < diff_thresh) & (detail >= 0), detail, 0)
+            strong = np.where(np.abs(detail) >= diff_thresh, detail, 0)
+            pc, orientation = phasecong(matlab_resize(weak, (phase_size, phase_size)))
+            distance = np.abs((orientation - ori_target_deg + 90) % 180 - 90)
+            protection = distance <= ori_tol_deg
+            # Avoid version-dependent remove_small_objects argument semantics.
+            labels, count = label(protection, structure=np.ones((3, 3)))
+            sizes = np.bincount(labels.ravel(), minlength=count + 1)
+            keep = sizes >= min_obj_size
+            keep[0] = False
+            protection = keep[labels]
+            # MATLAB strel('disk', 3) defaults to a decomposed approximation:
+            # getnhood in R2023b is a full 5x5 square, not an exact radius-3 disk.
+            protection = ndi_binary_dilation(
+                protection, structure=np.ones((5, 5), bool)
+            )
+            protection = binary_fill_holes(protection)  # MATLAB imfill: 4 connectivity
+            pc = pc * protection
+            maximum = pc.max()
+            pc = np.minimum(2 * pc / maximum, 1) if maximum > 0 else np.zeros_like(pc)
+            pc = matlab_resize(pc, image.shape)
+            corrected = base + strong + weak * (1 - pc)
+            np.maximum(merged[region], corrected, out=merged[region])
+    out = frequency_refine(
+        original,
+        merged[:rows, :cols],
+        stripe_angles=stripe_angles,
+        angular_sigma=angular_sigma,
+        min_frequency=min_frequency,
+        max_frequency=max_frequency,
+        gain=gain,
+        pad_fraction=pad_fraction,
+    )
+    if not return_adjusted_float:
+        if integer:
+            out = (
+                np.rint(
+                    out.astype(np.float64) * (float(limits.max) - float(limits.min))
+                    + limits.min
+                )
+                .clip(limits.min, limits.max)
+                .astype(arr.dtype)
+            )
+        else:
+            out = out.astype(arr.dtype)
+    return out.reshape(arr.shape)
+
+
 def _has_allowed_chunking(arr: da.Array) -> bool:
     """Validate chunking: trailing axes are (..., Z, Y, X)."""
     if arr.ndim < 3 or arr.ndim > 5:
@@ -704,40 +980,60 @@ def destripe(
     patch_size: int = 1024,
     factor: int | None = None,
     diff_thresh: float = 0.2,
-    med_size: int | None = 61,
+    med_size: int | None = None,
     med_size_min: int | None = None,
     med_size_max: int | None = None,
     phase_size: int = 512,
     ori_target_deg: float = 90.0,
     ori_tol_deg: float = 0.0,
-    guided_neighborhood: int = 15,
-    guided_smoothing: float = 0.01,
-    min_obj_size: int = 30,
+    guided_neighborhood: int | None = None,
+    guided_smoothing: float | None = None,
+    min_obj_size: int | None = None,
     return_adjusted_float: bool = False,
     post_preserve_detail: bool = True,
     post_med_size: int = 5,
     post_eps: float = 0.001,
+    *,
+    method: str = "matlab",
+    rechunk: bool = False,
+    stripe_angles: tuple[float, ...] = (-15.0, 0.0, 15.0),
+    angular_sigma: float = 6.0,
+    min_frequency: float = 0.015,
+    max_frequency: float = 0.45,
+    gain: float = 1.2,
+    pad_fraction: float = 0.125,
 ) -> da.Array:
-    """Apply patch-based destriping to each full XY Z-slice of a Dask array."""
+    """Lazily destripe (..., Z, Y, X), with one complete plane per task.
+
+    Supports ZYX, CZYX, and TCZYX. rechunk=True explicitly consolidates XY
+    and splits all leading axes to one, without computing the volume. Workers
+    need enough RAM for a full slice plus padded FFT and patch intermediates.
+    method='legacy' preserves the earlier Python approximation.
+    """
+    if not isinstance(img, da.Array):
+        raise TypeError("img must be a dask.array.Array")
+    if method not in ("matlab", "legacy"):
+        raise ValueError("method must be 'matlab' or 'legacy'")
+    if method == "legacy":
+        # The previous array wrapper used different defaults from its block API.
+        guided_neighborhood = 15 if guided_neighborhood is None else guided_neighborhood
+        min_obj_size = 30 if min_obj_size is None else min_obj_size
+    if rechunk and 3 <= img.ndim <= 5:
+        img = img.rechunk(
+            {axis: 1 if axis < img.ndim - 2 else -1 for axis in range(img.ndim)}
+        )
     if not _has_allowed_chunking(img):
         raise ValueError(
-            "Incorrect shape or chunking in dask array for destripe.\n"
-            f"Detected shape: {img.shape}, chunks: {img.chunks}.\n"
-            "Required chunking:\n"
-            "  - 3D–5D array with trailing axes (..., Z, Y, X)\n"
-            "  - Z axis chunk size = 1, meaning one slice per chunk\n"
-            "  - Y and X axes each in a single chunk equal to the full image size\n"
-            "  - Any leading axes, such as time or channel, chunked with size 1\n"
-            "Examples:\n"
-            "  img = img.rechunk((1, img.shape[1], img.shape[2]))        # 3D: Z,Y,X\n"
-            "  img = img.rechunk((1, 1, img.shape[2], img.shape[3]))     # 4D: C,Z,Y,X\n"
+            "Incorrect shape or chunking in dask array for destripe. "
+            f"Detected shape: {img.shape}, chunks: {img.chunks}. "
+            "Required: 3D–5D (..., Z, Y, X), all leading and Z chunks = 1, "
+            "full XY slices. Pass rechunk=True to prepare this chunking lazily."
         )
-
-    out_dtype = np.float32 if return_adjusted_float else img.dtype
-
+    out_dtype = np.dtype(np.float32 if return_adjusted_float else img.dtype)
     return img.map_blocks(
         destripe_block,
         dtype=out_dtype,
+        meta=np.empty((0,) * img.ndim, dtype=out_dtype),
         bg_thresh=bg_thresh,
         patch_size=patch_size,
         factor=factor,
@@ -755,4 +1051,11 @@ def destripe(
         post_preserve_detail=post_preserve_detail,
         post_med_size=post_med_size,
         post_eps=post_eps,
+        method=method,
+        stripe_angles=stripe_angles,
+        angular_sigma=angular_sigma,
+        min_frequency=min_frequency,
+        max_frequency=max_frequency,
+        gain=gain,
+        pad_fraction=pad_fraction,
     )
