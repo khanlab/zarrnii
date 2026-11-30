@@ -13,9 +13,9 @@ from typing import Dict, Tuple
 
 import dask.array as da
 import numpy as np
-from scipy.ndimage import binary_fill_holes, median_filter, uniform_filter
-from scipy.ndimage import label, binary_dilation as ndi_binary_dilation
-from scipy.fft import fft2, ifft2, fftshift, ifftshift
+from scipy.fft import fft2, fftshift, ifft2, ifftshift
+from scipy.ndimage import binary_dilation as ndi_binary_dilation
+from scipy.ndimage import binary_fill_holes, label, median_filter, uniform_filter
 from skimage.morphology import binary_dilation, disk, remove_small_objects
 
 # -------------------------------------------------------------------------
