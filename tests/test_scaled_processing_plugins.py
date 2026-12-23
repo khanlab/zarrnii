@@ -1377,6 +1377,45 @@ class TestMapBlocksAlignment:
         )
         self._assert_recovers_ramp(znimg, result.data.compute(), (8, 8, 8))
 
+    @pytest.mark.parametrize(
+        "shape, factors",
+        [
+            ((71, 53, 39), (8, 8, 8)),  # partial blocks dropped: 8.9, 8.8, 9.75
+            ((32, 48, 64), (2, 4, 8)),  # different per axis
+            ((33, 51, 71), (1, 4, 8)),  # both, one axis not downsampled
+        ],
+    )
+    def test_recovers_ramp_per_axis_factors(self, shape, factors):
+        znimg = self._ramp(shape, spacing=(0.00275, 0.001625, 0.001625))
+        result = znimg.apply_scaled_processing(
+            _ReturnField(),
+            method="map_blocks",
+            lowres_znimg=znimg.downsample(factors=list(factors)),
+        )
+        self._assert_recovers_ramp(znimg, result.data.compute(), factors)
+
+    def test_factor_from_spacing(self):
+        from zarrnii.core import _lowres_axis_factor
+
+        # sizes and spacings of real level 1 and level 6 images; a NIfTI
+        # lowres image has float32 spacings
+        for size, lowres_size, spacing in [
+            (1290, 40, 0.0055),
+            (1206, 37, 0.0055),
+            (4999, 156, 0.00325),
+        ]:
+            factor = _lowres_axis_factor(
+                "z", size, lowres_size, spacing, float(np.float32(spacing * 32))
+            )
+            assert factor == pytest.approx(32, rel=1e-6)
+
+    @pytest.mark.parametrize("lowres_spacing", [None, 1.0])
+    def test_factor_falls_back_to_sizes(self, lowres_spacing):
+        from zarrnii.core import _lowres_axis_factor
+
+        with pytest.warns(UserWarning, match="do not match the image sizes"):
+            assert _lowres_axis_factor("z", 64, 8, 1.0, lowres_spacing) == 8
+
     def test_independent_of_chunking(self):
         results = []
         for chunks in [(64, 48, 32), (16, 16, 16), (7, 11, 5)]:

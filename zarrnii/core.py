@@ -1820,6 +1820,47 @@ def apply_transform_to_ngff_image(
     return reference_image
 
 
+def _lowres_axis_factor(
+    dim: str,
+    size: int,
+    lowres_size: int,
+    spacing: Optional[float],
+    lowres_spacing: Optional[float],
+) -> float:
+    """Number of fullres voxels per lowres voxel along one axis.
+
+    This is the ratio of the voxel spacings. The ratio of the sizes is only
+    approximate, because downsampling drops a trailing partial block (1290 voxels
+    in blocks of 32 give 40, a ratio of 32.25), and rounding it can give the
+    wrong integer (1206 / 37 = 32.59). It is used only when the spacings are
+    missing or contradict the sizes, e.g. for an image created without spacing.
+
+    Args:
+        dim: Name of the axis, for the warning.
+        size: Fullres size.
+        lowres_size: Lowres size.
+        spacing: Fullres voxel spacing, or None.
+        lowres_spacing: Lowres voxel spacing, or None.
+
+    Returns:
+        The downsampling factor, not necessarily an integer.
+    """
+    if spacing and lowres_spacing:
+        factor = lowres_spacing / spacing
+        # whole blocks, with the partial one dropped or kept
+        if abs(size / factor - lowres_size) < 1:
+            return factor
+
+    factor = size / lowres_size
+    warnings.warn(
+        f"Voxel spacings along {dim!r} ({spacing} fullres, {lowres_spacing} "
+        f"lowres) do not match the image sizes ({size} and {lowres_size}). "
+        f"Using the ratio of the sizes, {factor:g}, as the downsampling factor.",
+        stacklevel=4,
+    )
+    return factor
+
+
 def _linear_interp_weights(
     coords: np.ndarray, size: int
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -7756,8 +7797,11 @@ class ZarrNii:
                 When provided, the downsampling step is skipped and this image
                 is used as the low-resolution input instead.  Useful for
                 reusing a previously computed pyramid level or for applying the
-                same correction to multiple channels.  Only used by the
-                ``"map_blocks"`` method (ignored for ``"default"``).
+                same correction to multiple channels.  Its voxels are taken
+                to be block averages of this image's, starting at the first
+                voxel; the block size along each axis comes from the voxel
+                spacings.  Only used by the ``"map_blocks"`` method (ignored
+                for ``"default"``).
             lowres_mask: Optional low-resolution mask image matching
                 ``lowres_znimg`` shape/dims. The mask is upsampled alongside
                 the low-resolution result and forwarded to plugins that support
@@ -8011,21 +8055,6 @@ class ZarrNii:
         # Step 1: Obtain low-resolution data (compute once — small array)
         if lowres_znimg is None:
             lowres_znimg = self.downsample(level=int(np.log2(downsample_factor)))
-            _effective_factor = downsample_factor
-        else:
-            # Infer the effective downsampling factor from the shape ratio along
-            # the first spatial axis so that coordinate scaling is correct.
-            spatial_dim_names = {"x", "y", "z"}
-            for i, d in enumerate(self.dims):
-                if d.lower() in spatial_dim_names:
-                    _effective_factor = self.shape[i] / lowres_znimg.shape[i]
-                    break
-            else:
-                raise ValueError(
-                    "No spatial dimensions (x, y, z) found in image dims "
-                    f"{self.dims!r}. Cannot compute coordinate scaling for "
-                    "'map_blocks' method."
-                )
 
         lowres_array = lowres_znimg.data.compute()
         lowres_result = plugin.lowres_func(lowres_array)
@@ -8040,6 +8069,12 @@ class ZarrNii:
         _is_spatial = [d.lower() in _spatial_dim_names for d in _dims]
         _nonspatial_idxs = [i for i, s in enumerate(_is_spatial) if not s]
         _spatial_idxs = [i for i, s in enumerate(_is_spatial) if s]
+        if not _spatial_idxs:
+            raise ValueError(
+                "No spatial dimensions (x, y, z) found in image dims "
+                f"{self.dims!r}. Cannot compute coordinate scaling for "
+                "'map_blocks' method."
+            )
 
         # Step 3: Probe output dtype via a tiny test call to highres_func
         _probe_full = np.ones((1,) * len(_dims), dtype=self.data.dtype)
@@ -8059,7 +8094,16 @@ class ZarrNii:
         ).dtype
 
         # Step 4: Build a fused map_blocks callback
-        _eff_factor = float(_effective_factor)
+        _factors = {
+            i: _lowres_axis_factor(
+                _dims[i],
+                self.shape[i],
+                lowres_znimg.shape[i],
+                self.scale.get(_dims[i]),
+                lowres_znimg.scale.get(lowres_znimg.dims[i]),
+            )
+            for i in _spatial_idxs
+        }
 
         def _fused_block(block, _lowres_result, _lowres_mask_array, block_info=None):
             """Interpolate lowres correction at block coords, apply highres_func.
@@ -8084,7 +8128,7 @@ class ZarrNii:
             # voxel is the mean of a block of voxels, so voxel centres (not
             # first voxels) are what line up between the two grids.
             spatial_slices = [
-                (np.arange(arr_loc[i][0], arr_loc[i][1]) + 0.5) / _eff_factor - 0.5
+                (np.arange(arr_loc[i][0], arr_loc[i][1]) + 0.5) / _factors[i] - 0.5
                 for i in _spatial_idxs
             ]
 
