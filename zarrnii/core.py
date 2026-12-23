@@ -8080,9 +8080,11 @@ class ZarrNii:
             """
             arr_loc = block_info[0]["array-location"]
 
-            # Coordinate arrays in lowres space for each spatial axis
+            # Coordinate arrays in lowres space for each spatial axis. A lowres
+            # voxel is the mean of a block of voxels, so voxel centres (not
+            # first voxels) are what line up between the two grids.
             spatial_slices = [
-                np.arange(arr_loc[i][0], arr_loc[i][1]).astype(np.float64) / _eff_factor
+                (np.arange(arr_loc[i][0], arr_loc[i][1]) + 0.5) / _eff_factor - 0.5
                 for i in _spatial_idxs
             ]
 
