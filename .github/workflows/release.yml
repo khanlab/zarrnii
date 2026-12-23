@@ -88,14 +88,17 @@ jobs:
           ./dist/*.tar.gz
           ./dist/*.whl
 
+    # A release made on GitHub (which pushes the tag) already exists: keep its
+    # notes as written. A tag pushed without a release gets one, with notes
+    # generated from the merged pull requests.
     - name: Create GitHub Release
       env:
         GITHUB_TOKEN: ${{ github.token }}
       run: |
         if gh release view "${{ github.ref_name }}" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-          gh release edit "${{ github.ref_name }}" --repo "${{ github.repository }}" --notes ""
+          echo "release ${{ github.ref_name }} exists; leaving its notes unchanged"
         else
-          gh release create "${{ github.ref_name }}" --repo "${{ github.repository }}" --notes ""
+          gh release create "${{ github.ref_name }}" --repo "${{ github.repository }}" --generate-notes
         fi
 
 
