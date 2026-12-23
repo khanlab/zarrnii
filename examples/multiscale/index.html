@@ -1198,6 +1198,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#writing-to-a-remote-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing to a Remote Store
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1622,6 +1633,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#writing-to-a-remote-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing to a Remote Store
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1850,6 +1872,20 @@ znimg.to_ome_zarr(
     scaling_method=None  # Use default downsampling
 )
 </code></pre>
+<h3 id="writing-to-a-remote-store">Writing to a Remote Store</h3>
+<p>By default each pyramid level is computed from the level written before it, which is read back from the output.
+On object storage or behind an HTTP proxy, that downloads nearly everything again. With <code>pyramid_source="local"</code>
+nothing is read back: level 0 and the next level(s) are written from the same in-memory blocks, and the rest from a
+temporary local copy of one smaller level. The pyramid is the same (<code>scaling_method="local_mean"</code>, the default).</p>
+<pre><code class="language-python">znimg.to_ome_zarr(
+    remote_group,  # e.g. a zarr group on an fsspec S3 store
+    storage_options={&quot;chunks&quot;: (1, 128, 128, 128), &quot;shards&quot;: (1, 256, 256, 512)},
+    pyramid_source=&quot;local&quot;,
+    pyramid_tmp_dir=&quot;/tmp&quot;,  # fast local disk for the temporary level
+)
+</code></pre>
+<p><code>pyramid_block_bytes</code> (default 256 MiB) bounds how much of level 0 each dask thread reads at once; a larger budget
+writes more levels directly from level 0's blocks.</p>
 <h2 id="working-with-different-resolution-levels">Working with Different Resolution Levels</h2>
 <h3 id="processing-at-different-scales">Processing at Different Scales</h3>
 <pre><code class="language-python"># Load and process at different resolutions for different tasks
