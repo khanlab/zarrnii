@@ -1319,3 +1319,135 @@ class TestN4BiasFieldApply:
 
         assert result.data.dtype == np.float64
         assert np.all(np.isfinite(result.data.compute()))
+
+
+class _ReturnField:
+    """Returns the upsampled lowres image itself, to test where it lands."""
+
+    @hookimpl
+    def lowres_func(self, lowres_array):
+        return lowres_array
+
+    @hookimpl
+    def highres_func(self, fullres_array, upsampled_output):
+        return upsampled_output
+
+
+class _ReturnMask(_ReturnField):
+    """Returns the upsampled lowres mask."""
+
+    @hookimpl
+    def highres_func(self, fullres_array, upsampled_output, upsampled_lowres_mask):
+        return upsampled_lowres_mask
+
+
+class TestMapBlocksAlignment:
+    """The lowres field must land where its voxels came from (issue #292).
+
+    Linear interpolation of the block means of a linear ramp gives back the
+    ramp, except within half a lowres voxel of the ends.
+    """
+
+    @staticmethod
+    def _ramp(shape, chunks=(16, 16, 16), spacing=(1.0, 1.0, 1.0)):
+        z, y, x = np.meshgrid(*(np.arange(n) for n in shape), indexing="ij")
+        data = (100 + 1.0 * z + 2.0 * y + 3.0 * x).astype(np.float32)[None]
+        return ZarrNii.from_darr(
+            da.from_array(data, chunks=(1, *chunks)),
+            axes_order="ZYX",
+            spacing=spacing,
+        )
+
+    @staticmethod
+    def _assert_recovers_ramp(znimg, field, factors):
+        """Check *field* wherever it is interpolated, not extrapolated."""
+        inner = [slice(None)]
+        for n, f in zip(znimg.shape[1:], factors):
+            inner.append(slice(f // 2, (n // f) * f - f // 2))
+        inner = tuple(inner)
+        assert field[inner].size > 0
+        np.testing.assert_allclose(field[inner], znimg.data.compute()[inner], rtol=1e-5)
+
+    @pytest.mark.parametrize("precomputed", [True, False])
+    def test_recovers_ramp(self, precomputed):
+        znimg = self._ramp((64, 48, 32))
+        lowres = {"lowres_znimg": znimg.downsample(factors=8)} if precomputed else {}
+        result = znimg.apply_scaled_processing(
+            _ReturnField(), downsample_factor=8, method="map_blocks", **lowres
+        )
+        self._assert_recovers_ramp(znimg, result.data.compute(), (8, 8, 8))
+
+    @pytest.mark.parametrize(
+        "shape, factors",
+        [
+            ((71, 53, 39), (8, 8, 8)),  # partial blocks dropped: 8.9, 8.8, 9.75
+            ((32, 48, 64), (2, 4, 8)),  # different per axis
+            ((33, 51, 71), (1, 4, 8)),  # both, one axis not downsampled
+        ],
+    )
+    def test_recovers_ramp_per_axis_factors(self, shape, factors):
+        znimg = self._ramp(shape, spacing=(0.00275, 0.001625, 0.001625))
+        result = znimg.apply_scaled_processing(
+            _ReturnField(),
+            method="map_blocks",
+            lowres_znimg=znimg.downsample(factors=list(factors)),
+        )
+        self._assert_recovers_ramp(znimg, result.data.compute(), factors)
+
+    def test_factor_from_spacing(self):
+        from zarrnii.core import _lowres_axis_factor
+
+        # sizes and spacings of real level 1 and level 6 images; a NIfTI
+        # lowres image has float32 spacings
+        for size, lowres_size, spacing in [
+            (1290, 40, 0.0055),
+            (1206, 37, 0.0055),
+            (4999, 156, 0.00325),
+        ]:
+            factor = _lowres_axis_factor(
+                "z", size, lowres_size, spacing, float(np.float32(spacing * 32))
+            )
+            assert factor == pytest.approx(32, rel=1e-6)
+
+    @pytest.mark.parametrize("lowres_spacing", [None, 1.0])
+    def test_factor_falls_back_to_sizes(self, lowres_spacing):
+        from zarrnii.core import _lowres_axis_factor
+
+        with pytest.warns(UserWarning, match="do not match the image sizes"):
+            assert _lowres_axis_factor("z", 64, 8, 1.0, lowres_spacing) == 8
+
+    def test_independent_of_chunking(self):
+        results = []
+        for chunks in [(64, 48, 32), (16, 16, 16), (7, 11, 5)]:
+            znimg = self._ramp((64, 48, 32), chunks=chunks)
+            result = znimg.apply_scaled_processing(
+                _ReturnField(),
+                method="map_blocks",
+                lowres_znimg=znimg.downsample(factors=8),
+            )
+            results.append(result.data.compute())
+        np.testing.assert_allclose(results[1], results[0], rtol=1e-6)
+        np.testing.assert_allclose(results[2], results[0], rtol=1e-6)
+
+    def test_mask_edge(self):
+        """The upsampled mask crosses 0.5 at the edge of the masked blocks."""
+        znimg = self._ramp((16, 16, 32))
+        lowres = znimg.downsample(factors=4)
+        mask = np.zeros(lowres.shape, dtype=np.float32)
+        mask[..., :4] = 1.0  # fullres x < 16
+        lowres_mask = lowres.copy()
+        lowres_mask.data = da.from_array(mask)
+
+        result = znimg.apply_scaled_processing(
+            _ReturnMask(),
+            method="map_blocks",
+            lowres_znimg=lowres,
+            lowres_mask=lowres_mask,
+        ).data.compute()
+
+        profile = np.ones(32, dtype=np.float32)
+        profile[14:18] = [0.875, 0.625, 0.375, 0.125]
+        profile[18:] = 0.0
+        np.testing.assert_allclose(
+            result, np.broadcast_to(profile, result.shape), atol=1e-6
+        )
