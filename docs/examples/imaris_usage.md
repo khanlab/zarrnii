@@ -77,6 +77,20 @@ output_path = znimg.to_imaris("output_data.ims")
 print(f"Saved to: {output_path}")
 ```
 
+### Voxel Types
+
+Imaris files hold `uint8`, `uint16` or `float32` voxels, with one type for all
+channels. `to_imaris` never changes integer values:
+
+| Image | Stored as |
+|---|---|
+| `uint8`, `uint16`, `float32` | unchanged |
+| `bool` | `uint8` |
+| other integers, all values in 0–255 | `uint8` |
+| other integers, all values in 0–65535 | `uint16` |
+| other integers with negative or larger values | `ValueError`: convert the data first |
+| other floats | `float32` |
+
 ### Compression Options
 
 ```python
