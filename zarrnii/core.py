@@ -403,9 +403,9 @@ def save_ngff_image(
     # ngff-zarr writes the axes with no unit and readers take micrometer.
     spatial_dims = [d for d in ngff_image.dims if d in ("x", "y", "z")]
     axes_units = dict(ngff_image.axes_units or {})
-    if any(d not in axes_units for d in spatial_dims):
+    if any(not axes_units.get(d) for d in spatial_dims):
         for d in spatial_dims:
-            axes_units.setdefault(d, "millimeter")
+            axes_units[d] = axes_units.get(d) or "millimeter"
         ngff_image = _derive_ngff_image(
             ngff_image, data=ngff_image.data, axes_units=axes_units
         )
@@ -1104,12 +1104,13 @@ def save_ngff_image_with_ome_zarr(
                 pass
 
 
-def _convert_spatial_unit_to_mm(value: float, from_unit: str) -> float:
+def _convert_spatial_unit_to_mm(value: float, from_unit: Optional[str]) -> float:
     """Convert a spatial measurement from one unit to millimeters.
 
     Args:
         value: The numerical value to convert
-        from_unit: The source unit (e.g., 'micrometer', 'meter', 'millimeter', 'nanometer')
+        from_unit: The source unit (e.g., 'micrometer', 'meter', 'millimeter', 'nanometer').
+            ``None`` means millimeter, as everywhere in ZarrNii.
 
     Returns:
         The value converted to millimeters
@@ -1139,7 +1140,7 @@ def _convert_spatial_unit_to_mm(value: float, from_unit: str) -> float:
         "m": 1000.0,
     }
 
-    unit_lower = from_unit.lower() if from_unit else "micrometer"
+    unit_lower = from_unit.lower() if from_unit else "millimeter"
 
     if unit_lower not in conversion_factors:
         raise ValueError(
@@ -1307,7 +1308,8 @@ def _get_nifti_spatial_unit_code(unit: str) -> str:
         "nm": "mm",
     }
 
-    unit_lower = unit.lower() if unit else "unknown"
+    # A missing unit means millimeter, as everywhere in ZarrNii
+    unit_lower = unit.lower() if unit else "millimeter"
     return unit_mapping.get(unit_lower, "unknown")
 
 
@@ -1335,7 +1337,7 @@ def _ngff_image_to_ome_zarr_axes(ngff_image: nz.NgffImage) -> list:
         elif dim in ["x", "y", "z"]:
             axis["type"] = "space"
             # Add unit if available
-            if ngff_image.axes_units and dim in ngff_image.axes_units:
+            if ngff_image.axes_units and ngff_image.axes_units.get(dim):
                 axis["unit"] = ngff_image.axes_units[dim]
             else:
                 # Spatial values are stored in mm internally, so a missing unit
@@ -2926,11 +2928,8 @@ class ZarrNii:
 
     def _has_axis_unit(self, dim: str) -> bool:
         """Check if the ngff_image has a unit defined for the given dimension."""
-        return (
-            hasattr(self.ngff_image, "axes_units")
-            and self.ngff_image.axes_units
-            and dim in self.ngff_image.axes_units
-        )
+        axes_units = getattr(self.ngff_image, "axes_units", None) or {}
+        return bool(axes_units.get(dim))
 
     @property
     def coordinate_transformations(self) -> Optional[List[Dict]]:
@@ -3328,7 +3327,8 @@ class ZarrNii:
             internally.  If the OME-Zarr file contains non-mm unit metadata (e.g.
             ``micrometer``), the scale and translation values are automatically
             converted to mm on load and ``axes_units`` is updated to
-            ``'millimeter'``.
+            ``'millimeter'``.  Axes without a unit in the file are taken to be in
+            micrometers.
         """
         # Validate channel and timepoint selection arguments
         if channels is not None and channel_labels is not None:
@@ -3453,6 +3453,22 @@ class ZarrNii:
                 timepoints,
                 omero_metadata,
             )
+
+        # A file that declares no unit is taken to be in micrometers, the usual
+        # unit in microscopy (ZarrNii itself always writes one).
+        file_units = ngff_image.axes_units or {}
+        ngff_image = _derive_ngff_image(
+            ngff_image,
+            data=ngff_image.data,
+            axes_units={
+                **file_units,
+                **{
+                    d: file_units.get(d) or "micrometer"
+                    for d in ngff_image.dims
+                    if d in ("x", "y", "z")
+                },
+            },
+        )
 
         # Normalize spatial metadata to mm before building the ZarrNii instance.
         ngff_image = _normalize_ngff_image_to_mm(ngff_image)
@@ -6760,7 +6776,9 @@ class ZarrNii:
         Notes:
             - Imaris files are always saved in ZYX axis order
             - Automatic axis reordering from XYZ to ZYX if needed
-            - Spatial transformations and metadata are preserved
+            - Voxel sizes are converted from ``axes_units`` (mm if not set) to
+              micrometers, the unit declared in the file
+            - The origin is not preserved: the extents are centred on 0
         """
         try:
             import h5py
@@ -6785,6 +6803,14 @@ class ZarrNii:
         def _string_to_byte_array(s: str) -> np.ndarray:
             """Convert string to byte array as required by Imaris."""
             return np.array([c.encode() for c in s])
+
+        # Voxel sizes in um, the unit declared in the file
+        scale = ngff_image_to_save.scale or {}
+        sx, sy, sz = _convert_physical_coords_units(
+            tuple(scale.get(dim, 1.0) for dim in "xyz"),
+            ngff_image_to_save.axes_units,
+            dict.fromkeys("xyz", "micrometer"),
+        )
 
         # Get data and metadata
         if hasattr(ngff_image_to_save.data, "compute"):
@@ -6878,17 +6904,7 @@ class ZarrNii:
                     "Histogram", data=hist_data.astype(np.uint64)
                 )
 
-            # Get spacing directly from scale dictionary with proper XYZ order
-            try:
-                # Extract voxel sizes directly from ngff_image scale dictionary
-                # This ensures we get X, Y, Z in the correct order regardless of axes_order
-                sx = ngff_image_to_save.scale.get("x", 1.0)
-                sy = ngff_image_to_save.scale.get("y", 1.0)
-                sz = ngff_image_to_save.scale.get("z", 1.0)
-            except:
-                sx = sy = sz = 1.0
-
-            # Calculate extents (physical coordinates)
+            # Calculate extents (physical coordinates, in um)
             ext_x = sx * x
             ext_y = sy * y
             ext_z = sz * z

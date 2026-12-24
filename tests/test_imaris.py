@@ -352,21 +352,19 @@ class TestImarisIO:
     def test_imaris_metadata_extraction(self, tmp_path, sample_3d_data):
         """Test extraction of spatial metadata from Imaris file.
 
-        from_imaris defaults to micrometer units.  After import-time normalization
-        those values are converted to mm (×1e-3).
+        Spacing without units is in mm.  to_imaris writes it in micrometers, and
+        from_imaris converts it back to mm.
         """
         imaris_path = tmp_path / "test_metadata.ims"
-        source_zooms_um = [2.0, 1.5, 1.0]  # [Z, Y, X] in micrometers
-        expected_zooms_mm = [z * 1e-3 for z in source_zooms_um]
+        zooms_mm = [2.0, 1.5, 1.0]  # [Z, Y, X]
         darr = da.from_array(sample_3d_data[np.newaxis, ...], chunks="auto")
-        ZarrNii.from_darr(darr, spacing=source_zooms_um).to_imaris(str(imaris_path))
+        ZarrNii.from_darr(darr, spacing=zooms_mm).to_imaris(str(imaris_path))
 
         # Load and check spacing calculation
         znimg = ZarrNii.from_imaris(str(imaris_path))
 
-        # The spacing should be normalized from Imaris (µm) to mm on import.
         zooms = znimg.get_zooms(axes_order="ZYX")
-        assert_array_almost_equal(zooms, expected_zooms_mm, decimal=6)
+        assert_array_almost_equal(zooms, zooms_mm, decimal=6)
 
     def test_malformed_imaris_files(self, tmp_path):
         """Test error handling for various malformed Imaris files."""

@@ -56,11 +56,21 @@ every import path:
 | Import method | Source unit if not specified | Action on import |
 |---|---|---|
 | `from_darr` | (caller-provided `axes_units`) | converts non-mm → mm |
-| `from_ome_zarr` | from OME-Zarr metadata | converts non-mm → mm |
+| `from_ome_zarr` | from OME-Zarr metadata, `"micrometer"` if it has none | converts non-mm → mm |
 | `from_nifti` | from NIfTI header | converts non-mm → mm |
 | `from_ome_tif` | `"micrometer"` default | converts non-mm → mm |
 | `from_imaris` | `"micrometer"` default | converts non-mm → mm |
 | `from_tif_stack` | (caller-provided `axes_units`) | converts non-mm → mm |
+
+Exporters convert from `axes_units` (mm if not set) to the unit declared in the
+file:
+
+| Export method | Unit in the file |
+|---|---|
+| `to_ome_zarr` (`.ome.zarr`, `.ozx`) | as in `axes_units`, i.e. mm |
+| `to_nifti` | mm (as in `axes_units` with `convert_units_to_mm=False`) |
+| `to_imaris` | µm |
+| `to_tiff_stack` | none (voxel sizes are not written) |
 
 ### What this means in practice
 
@@ -69,8 +79,8 @@ every import path:
 - **Non-mm images** (e.g. lightsheet data typically stored in µm) are
   automatically scaled and `axes_units` is updated to `"millimeter"` on load.
   Downstream code always receives mm values without any silent surprises.
-- **Outputs** (`to_nifti`, `to_ome_zarr`, etc.) produce mm values by default
-  because the internal representation is already mm.
+- **Outputs** (`to_nifti`, `to_ome_zarr`) produce mm values by default
+  because the internal representation is already mm. `to_imaris` converts to µm.
 - There is **no global configuration** for the internal unit — mm is the
   unconditional invariant.
 
