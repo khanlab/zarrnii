@@ -85,9 +85,7 @@ def test_imaris_file_extents_are_in_um(tmp_path, unit, per_mm, axes_order):
 
     assert _imaris_attr(path, "Unit") == "um"
     # Extents have 3 decimals, so voxel sizes are within 0.001 um / size
-    assert_allclose(
-        _imaris_voxel_sizes_zyx(path), [4.0, 1.8, 1.6], rtol=0, atol=1e-4
-    )
+    assert_allclose(_imaris_voxel_sizes_zyx(path), [4.0, 1.8, 1.6], rtol=0, atol=1e-4)
     assert "Voxel size: 1.600 x 1.800 x 4.000 um" in _imaris_attr(path, "Description")
 
 
@@ -103,9 +101,7 @@ def test_imaris_converts_each_axis_from_its_own_unit(tmp_path):
     path = str(tmp_path / "image.ims")
     ZarrNii.from_ngff_image(ngff_image).to_imaris(path)
 
-    assert_allclose(
-        _imaris_voxel_sizes_zyx(path), [4.0, 1.8, 1.6], rtol=0, atol=1e-4
-    )
+    assert_allclose(_imaris_voxel_sizes_zyx(path), [4.0, 1.8, 1.6], rtol=0, atol=1e-4)
 
 
 def test_missing_unit_means_mm():
@@ -120,3 +116,29 @@ def test_missing_unit_means_mm():
     )
     normalized = _normalize_ngff_image_to_mm(ngff_image)
     assert_allclose([normalized.scale[d] for d in "zyx"], ZOOMS_MM_ZYX)
+
+
+@pytest.mark.parametrize("backend", ["ngff-zarr", "ome-zarr-py"])
+def test_ome_zarr_writes_mm_for_none_units(tmp_path, backend):
+    """ngff-zarr gives ``{"x": None, ...}`` for a file without units."""
+    znimg = _make_image(None, 1.0)
+    znimg.ngff_image.axes_units = dict.fromkeys("czyx")
+    path = str(tmp_path / "image.ome.zarr")
+    znimg.to_ome_zarr(path, backend=backend)
+
+    units = nz.from_ngff_zarr(path).images[0].axes_units
+    assert [units[d] for d in "zyx"] == ["millimeter"] * 3
+
+
+def test_ome_zarr_file_without_units_is_read_as_um(tmp_path):
+    ngff_image = nz.to_ngff_image(
+        np.zeros(SHAPE_ZYX, dtype=np.uint16),
+        dims=["z", "y", "x"],
+        scale={"z": 4.0, "y": 1.8, "x": 1.6},
+    )
+    path = str(tmp_path / "image.ome.zarr")
+    nz.to_ngff_zarr(path, nz.to_multiscales(ngff_image, scale_factors=[]))
+    assert not any(nz.from_ngff_zarr(path).images[0].axes_units.values())
+
+    zooms = ZarrNii.from_ome_zarr(path).get_zooms(axes_order="ZYX")
+    assert_allclose(zooms, ZOOMS_MM_ZYX)
