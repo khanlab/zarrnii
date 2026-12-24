@@ -4339,7 +4339,8 @@ abbrev_column : str
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>zarrnii/core.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3155</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3154</span>
+<span class="normal">3155</span>
 <span class="normal">3156</span>
 <span class="normal">3157</span>
 <span class="normal">3158</span>
@@ -4396,8 +4397,7 @@ abbrev_column : str
 <span class="normal">3209</span>
 <span class="normal">3210</span>
 <span class="normal">3211</span>
-<span class="normal">3212</span>
-<span class="normal">3213</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<span class="normal">3212</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">darr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">axes_order</span><span class="o">=</span><span class="s2">&quot;ZYX&quot;</span><span class="p">,</span>
@@ -8370,7 +8370,8 @@ better multiscale support and metadata preservation.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>zarrnii/core.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3155</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3154</span>
+<span class="normal">3155</span>
 <span class="normal">3156</span>
 <span class="normal">3157</span>
 <span class="normal">3158</span>
@@ -8427,8 +8428,7 @@ better multiscale support and metadata preservation.</p>
 <span class="normal">3209</span>
 <span class="normal">3210</span>
 <span class="normal">3211</span>
-<span class="normal">3212</span>
-<span class="normal">3213</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<span class="normal">3212</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">darr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">axes_order</span><span class="o">=</span><span class="s2">&quot;ZYX&quot;</span><span class="p">,</span>
@@ -8839,9 +8839,7 @@ with code that expects the 'orientation' property.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2740</span>
-<span class="normal">2741</span>
-<span class="normal">2742</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2742</span>
 <span class="normal">2743</span>
 <span class="normal">2744</span>
 <span class="normal">2745</span>
@@ -8850,7 +8848,9 @@ with code that expects the 'orientation' property.</p>
 <span class="normal">2748</span>
 <span class="normal">2749</span>
 <span class="normal">2750</span>
-<span class="normal">2751</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_affine_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AffineTransform</span><span class="p">:</span>
+<span class="normal">2751</span>
+<span class="normal">2752</span>
+<span class="normal">2753</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_affine_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AffineTransform</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Get AffineTransform object from NgffImage metadata.</span>
 
@@ -8932,9 +8932,7 @@ indicating lazy operations that change shape (e.g., downsampling).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2753</span>
-<span class="normal">2754</span>
-<span class="normal">2755</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2755</span>
 <span class="normal">2756</span>
 <span class="normal">2757</span>
 <span class="normal">2758</span>
@@ -9076,7 +9074,9 @@ indicating lazy operations that change shape (e.g., downsampling).</p>
 <span class="normal">2894</span>
 <span class="normal">2895</span>
 <span class="normal">2896</span>
-<span class="normal">2897</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_zarr_store_info</span><span class="p">(</span>
+<span class="normal">2897</span>
+<span class="normal">2898</span>
+<span class="normal">2899</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_zarr_store_info</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -9302,7 +9302,8 @@ indicating lazy operations that change shape (e.g., downsampling).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2974</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2973</span>
+<span class="normal">2974</span>
 <span class="normal">2975</span>
 <span class="normal">2976</span>
 <span class="normal">2977</span>
@@ -9326,8 +9327,7 @@ indicating lazy operations that change shape (e.g., downsampling).</p>
 <span class="normal">2995</span>
 <span class="normal">2996</span>
 <span class="normal">2997</span>
-<span class="normal">2998</span>
-<span class="normal">2999</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">2998</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_ngff_image</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">ngff_image</span><span class="p">:</span> <span class="n">nz</span><span class="o">.</span><span class="n">NgffImage</span><span class="p">,</span>
@@ -9567,7 +9567,8 @@ space unit.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3001</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3000</span>
+<span class="normal">3001</span>
 <span class="normal">3002</span>
 <span class="normal">3003</span>
 <span class="normal">3004</span>
@@ -9717,8 +9718,7 @@ space unit.</p>
 <span class="normal">3148</span>
 <span class="normal">3149</span>
 <span class="normal">3150</span>
-<span class="normal">3151</span>
-<span class="normal">3152</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">3151</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_darr</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">darr</span><span class="p">:</span> <span class="n">da</span><span class="o">.</span><span class="n">Array</span><span class="p">,</span>
@@ -10141,12 +10141,14 @@ Spatial scale and translation values are always stored in millimeters
 internally.  If the OME-Zarr file contains non-mm unit metadata (e.g.
 <code>micrometer</code>), the scale and translation values are automatically
 converted to mm on load and <code>axes_units</code> is updated to
-<code>'millimeter'</code>.</p>
+<code>'millimeter'</code>.  Axes without a unit in the file are taken to be in
+micrometers.</p>
 </details>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3215</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3214</span>
+<span class="normal">3215</span>
 <span class="normal">3216</span>
 <span class="normal">3217</span>
 <span class="normal">3218</span>
@@ -10435,7 +10437,23 @@ converted to mm on load and <code>axes_units</code> is updated to
 <span class="normal">3501</span>
 <span class="normal">3502</span>
 <span class="normal">3503</span>
-<span class="normal">3504</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">3504</span>
+<span class="normal">3505</span>
+<span class="normal">3506</span>
+<span class="normal">3507</span>
+<span class="normal">3508</span>
+<span class="normal">3509</span>
+<span class="normal">3510</span>
+<span class="normal">3511</span>
+<span class="normal">3512</span>
+<span class="normal">3513</span>
+<span class="normal">3514</span>
+<span class="normal">3515</span>
+<span class="normal">3516</span>
+<span class="normal">3517</span>
+<span class="normal">3518</span>
+<span class="normal">3519</span>
+<span class="normal">3520</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_ome_zarr</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">store_or_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
@@ -10551,7 +10569,8 @@ converted to mm on load and <code>axes_units</code> is updated to
 <span class="sd">        internally.  If the OME-Zarr file contains non-mm unit metadata (e.g.</span>
 <span class="sd">        ``micrometer``), the scale and translation values are automatically</span>
 <span class="sd">        converted to mm on load and ``axes_units`` is updated to</span>
-<span class="sd">        ``&#39;millimeter&#39;``.</span>
+<span class="sd">        ``&#39;millimeter&#39;``.  Axes without a unit in the file are taken to be in</span>
+<span class="sd">        micrometers.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="c1"># Validate channel and timepoint selection arguments</span>
     <span class="k">if</span> <span class="n">channels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">channel_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -10676,6 +10695,22 @@ converted to mm on load and <code>axes_units</code> is updated to
             <span class="n">timepoints</span><span class="p">,</span>
             <span class="n">omero_metadata</span><span class="p">,</span>
         <span class="p">)</span>
+
+    <span class="c1"># A file that declares no unit is taken to be in micrometers, the usual</span>
+    <span class="c1"># unit in microscopy (ZarrNii itself always writes one).</span>
+    <span class="n">file_units</span> <span class="o">=</span> <span class="n">ngff_image</span><span class="o">.</span><span class="n">axes_units</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">ngff_image</span> <span class="o">=</span> <span class="n">_derive_ngff_image</span><span class="p">(</span>
+        <span class="n">ngff_image</span><span class="p">,</span>
+        <span class="n">data</span><span class="o">=</span><span class="n">ngff_image</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
+        <span class="n">axes_units</span><span class="o">=</span><span class="p">{</span>
+            <span class="o">**</span><span class="n">file_units</span><span class="p">,</span>
+            <span class="o">**</span><span class="p">{</span>
+                <span class="n">d</span><span class="p">:</span> <span class="n">file_units</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;micrometer&quot;</span>
+                <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ngff_image</span><span class="o">.</span><span class="n">dims</span>
+                <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">)</span>
+            <span class="p">},</span>
+        <span class="p">},</span>
+    <span class="p">)</span>
 
     <span class="c1"># Normalize spatial metadata to mm before building the ZarrNii instance.</span>
     <span class="n">ngff_image</span> <span class="o">=</span> <span class="n">_normalize_ngff_image_to_mm</span><span class="p">(</span><span class="n">ngff_image</span><span class="p">)</span>
@@ -10924,23 +10959,7 @@ as_ref=True. Adjusts shape and affine accordingly</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3506</span>
-<span class="normal">3507</span>
-<span class="normal">3508</span>
-<span class="normal">3509</span>
-<span class="normal">3510</span>
-<span class="normal">3511</span>
-<span class="normal">3512</span>
-<span class="normal">3513</span>
-<span class="normal">3514</span>
-<span class="normal">3515</span>
-<span class="normal">3516</span>
-<span class="normal">3517</span>
-<span class="normal">3518</span>
-<span class="normal">3519</span>
-<span class="normal">3520</span>
-<span class="normal">3521</span>
-<span class="normal">3522</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3522</span>
 <span class="normal">3523</span>
 <span class="normal">3524</span>
 <span class="normal">3525</span>
@@ -11171,7 +11190,23 @@ as_ref=True. Adjusts shape and affine accordingly</p>
 <span class="normal">3750</span>
 <span class="normal">3751</span>
 <span class="normal">3752</span>
-<span class="normal">3753</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">3753</span>
+<span class="normal">3754</span>
+<span class="normal">3755</span>
+<span class="normal">3756</span>
+<span class="normal">3757</span>
+<span class="normal">3758</span>
+<span class="normal">3759</span>
+<span class="normal">3760</span>
+<span class="normal">3761</span>
+<span class="normal">3762</span>
+<span class="normal">3763</span>
+<span class="normal">3764</span>
+<span class="normal">3765</span>
+<span class="normal">3766</span>
+<span class="normal">3767</span>
+<span class="normal">3768</span>
+<span class="normal">3769</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_nifti</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">],</span>
@@ -11600,23 +11635,7 @@ contains an unrecognised unit string</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3756</span>
-<span class="normal">3757</span>
-<span class="normal">3758</span>
-<span class="normal">3759</span>
-<span class="normal">3760</span>
-<span class="normal">3761</span>
-<span class="normal">3762</span>
-<span class="normal">3763</span>
-<span class="normal">3764</span>
-<span class="normal">3765</span>
-<span class="normal">3766</span>
-<span class="normal">3767</span>
-<span class="normal">3768</span>
-<span class="normal">3769</span>
-<span class="normal">3770</span>
-<span class="normal">3771</span>
-<span class="normal">3772</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3772</span>
 <span class="normal">3773</span>
 <span class="normal">3774</span>
 <span class="normal">3775</span>
@@ -11787,7 +11806,23 @@ contains an unrecognised unit string</p>
 <span class="normal">3940</span>
 <span class="normal">3941</span>
 <span class="normal">3942</span>
-<span class="normal">3943</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crop</span><span class="p">(</span>
+<span class="normal">3943</span>
+<span class="normal">3944</span>
+<span class="normal">3945</span>
+<span class="normal">3946</span>
+<span class="normal">3947</span>
+<span class="normal">3948</span>
+<span class="normal">3949</span>
+<span class="normal">3950</span>
+<span class="normal">3951</span>
+<span class="normal">3952</span>
+<span class="normal">3953</span>
+<span class="normal">3954</span>
+<span class="normal">3955</span>
+<span class="normal">3956</span>
+<span class="normal">3957</span>
+<span class="normal">3958</span>
+<span class="normal">3959</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crop</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">bbox_min</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span>
         <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span>
@@ -12024,16 +12059,16 @@ use physical_coords parameter of crop() instead)</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3945</span>
-<span class="normal">3946</span>
-<span class="normal">3947</span>
-<span class="normal">3948</span>
-<span class="normal">3949</span>
-<span class="normal">3950</span>
-<span class="normal">3951</span>
-<span class="normal">3952</span>
-<span class="normal">3953</span>
-<span class="normal">3954</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crop_with_bounding_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bbox_min</span><span class="p">,</span> <span class="n">bbox_max</span><span class="p">,</span> <span class="n">ras_coords</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3961</span>
+<span class="normal">3962</span>
+<span class="normal">3963</span>
+<span class="normal">3964</span>
+<span class="normal">3965</span>
+<span class="normal">3966</span>
+<span class="normal">3967</span>
+<span class="normal">3968</span>
+<span class="normal">3969</span>
+<span class="normal">3970</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crop_with_bounding_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bbox_min</span><span class="p">,</span> <span class="n">bbox_max</span><span class="p">,</span> <span class="n">ras_coords</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Legacy method name for crop.</span>
 
 <span class="sd">    Args:</span>
@@ -12239,23 +12274,7 @@ converted before locating the patch center.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3956</span>
-<span class="normal">3957</span>
-<span class="normal">3958</span>
-<span class="normal">3959</span>
-<span class="normal">3960</span>
-<span class="normal">3961</span>
-<span class="normal">3962</span>
-<span class="normal">3963</span>
-<span class="normal">3964</span>
-<span class="normal">3965</span>
-<span class="normal">3966</span>
-<span class="normal">3967</span>
-<span class="normal">3968</span>
-<span class="normal">3969</span>
-<span class="normal">3970</span>
-<span class="normal">3971</span>
-<span class="normal">3972</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3972</span>
 <span class="normal">3973</span>
 <span class="normal">3974</span>
 <span class="normal">3975</span>
@@ -12547,7 +12566,23 @@ converted before locating the patch center.</p>
 <span class="normal">4261</span>
 <span class="normal">4262</span>
 <span class="normal">4263</span>
-<span class="normal">4264</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crop_centered</span><span class="p">(</span>
+<span class="normal">4264</span>
+<span class="normal">4265</span>
+<span class="normal">4266</span>
+<span class="normal">4267</span>
+<span class="normal">4268</span>
+<span class="normal">4269</span>
+<span class="normal">4270</span>
+<span class="normal">4271</span>
+<span class="normal">4272</span>
+<span class="normal">4273</span>
+<span class="normal">4274</span>
+<span class="normal">4275</span>
+<span class="normal">4276</span>
+<span class="normal">4277</span>
+<span class="normal">4278</span>
+<span class="normal">4279</span>
+<span class="normal">4280</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crop_centered</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">centers</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]],</span>
     <span class="n">patch_size</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
@@ -13015,23 +13050,7 @@ writer: <code>'local_mean'</code> (block average, default),
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4266</span>
-<span class="normal">4267</span>
-<span class="normal">4268</span>
-<span class="normal">4269</span>
-<span class="normal">4270</span>
-<span class="normal">4271</span>
-<span class="normal">4272</span>
-<span class="normal">4273</span>
-<span class="normal">4274</span>
-<span class="normal">4275</span>
-<span class="normal">4276</span>
-<span class="normal">4277</span>
-<span class="normal">4278</span>
-<span class="normal">4279</span>
-<span class="normal">4280</span>
-<span class="normal">4281</span>
-<span class="normal">4282</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4282</span>
 <span class="normal">4283</span>
 <span class="normal">4284</span>
 <span class="normal">4285</span>
@@ -13103,7 +13122,23 @@ writer: <code>'local_mean'</code> (block average, default),
 <span class="normal">4351</span>
 <span class="normal">4352</span>
 <span class="normal">4353</span>
-<span class="normal">4354</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">downsample</span><span class="p">(</span>
+<span class="normal">4354</span>
+<span class="normal">4355</span>
+<span class="normal">4356</span>
+<span class="normal">4357</span>
+<span class="normal">4358</span>
+<span class="normal">4359</span>
+<span class="normal">4360</span>
+<span class="normal">4361</span>
+<span class="normal">4362</span>
+<span class="normal">4363</span>
+<span class="normal">4364</span>
+<span class="normal">4365</span>
+<span class="normal">4366</span>
+<span class="normal">4367</span>
+<span class="normal">4368</span>
+<span class="normal">4369</span>
+<span class="normal">4370</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">downsample</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">factors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">along_x</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -13289,23 +13324,7 @@ writer: <code>'local_mean'</code> (block average, default),
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4356</span>
-<span class="normal">4357</span>
-<span class="normal">4358</span>
-<span class="normal">4359</span>
-<span class="normal">4360</span>
-<span class="normal">4361</span>
-<span class="normal">4362</span>
-<span class="normal">4363</span>
-<span class="normal">4364</span>
-<span class="normal">4365</span>
-<span class="normal">4366</span>
-<span class="normal">4367</span>
-<span class="normal">4368</span>
-<span class="normal">4369</span>
-<span class="normal">4370</span>
-<span class="normal">4371</span>
-<span class="normal">4372</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4372</span>
 <span class="normal">4373</span>
 <span class="normal">4374</span>
 <span class="normal">4375</span>
@@ -13391,7 +13410,23 @@ writer: <code>'local_mean'</code> (block average, default),
 <span class="normal">4455</span>
 <span class="normal">4456</span>
 <span class="normal">4457</span>
-<span class="normal">4458</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">upsample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">along_x</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">along_y</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">along_z</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">to_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="normal">4458</span>
+<span class="normal">4459</span>
+<span class="normal">4460</span>
+<span class="normal">4461</span>
+<span class="normal">4462</span>
+<span class="normal">4463</span>
+<span class="normal">4464</span>
+<span class="normal">4465</span>
+<span class="normal">4466</span>
+<span class="normal">4467</span>
+<span class="normal">4468</span>
+<span class="normal">4469</span>
+<span class="normal">4470</span>
+<span class="normal">4471</span>
+<span class="normal">4472</span>
+<span class="normal">4473</span>
+<span class="normal">4474</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">upsample</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">along_x</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">along_y</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">along_z</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">to_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Upsamples the ZarrNii instance using `scipy.ndimage.zoom`.</span>
 
@@ -13567,23 +13602,7 @@ if subvol is not None:
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4531</span>
-<span class="normal">4532</span>
-<span class="normal">4533</span>
-<span class="normal">4534</span>
-<span class="normal">4535</span>
-<span class="normal">4536</span>
-<span class="normal">4537</span>
-<span class="normal">4538</span>
-<span class="normal">4539</span>
-<span class="normal">4540</span>
-<span class="normal">4541</span>
-<span class="normal">4542</span>
-<span class="normal">4543</span>
-<span class="normal">4544</span>
-<span class="normal">4545</span>
-<span class="normal">4546</span>
-<span class="normal">4547</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4547</span>
 <span class="normal">4548</span>
 <span class="normal">4549</span>
 <span class="normal">4550</span>
@@ -13632,7 +13651,23 @@ if subvol is not None:
 <span class="normal">4593</span>
 <span class="normal">4594</span>
 <span class="normal">4595</span>
-<span class="normal">4596</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_bounded_subregion</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+<span class="normal">4596</span>
+<span class="normal">4597</span>
+<span class="normal">4598</span>
+<span class="normal">4599</span>
+<span class="normal">4600</span>
+<span class="normal">4601</span>
+<span class="normal">4602</span>
+<span class="normal">4603</span>
+<span class="normal">4604</span>
+<span class="normal">4605</span>
+<span class="normal">4606</span>
+<span class="normal">4607</span>
+<span class="normal">4608</span>
+<span class="normal">4609</span>
+<span class="normal">4610</span>
+<span class="normal">4611</span>
+<span class="normal">4612</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_bounded_subregion</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Extracts a bounded subregion of the dask array containing the specified points,</span>
 <span class="sd">    along with the grid points for interpolation.</span>
@@ -13846,23 +13881,7 @@ or if the input array has an incompatible shape.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4598</span>
-<span class="normal">4599</span>
-<span class="normal">4600</span>
-<span class="normal">4601</span>
-<span class="normal">4602</span>
-<span class="normal">4603</span>
-<span class="normal">4604</span>
-<span class="normal">4605</span>
-<span class="normal">4606</span>
-<span class="normal">4607</span>
-<span class="normal">4608</span>
-<span class="normal">4609</span>
-<span class="normal">4610</span>
-<span class="normal">4611</span>
-<span class="normal">4612</span>
-<span class="normal">4613</span>
-<span class="normal">4614</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4614</span>
 <span class="normal">4615</span>
 <span class="normal">4616</span>
 <span class="normal">4617</span>
@@ -14089,7 +14108,23 @@ or if the input array has an incompatible shape.</p>
 <span class="normal">4838</span>
 <span class="normal">4839</span>
 <span class="normal">4840</span>
-<span class="normal">4841</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sample_at_points</span><span class="p">(</span>
+<span class="normal">4841</span>
+<span class="normal">4842</span>
+<span class="normal">4843</span>
+<span class="normal">4844</span>
+<span class="normal">4845</span>
+<span class="normal">4846</span>
+<span class="normal">4847</span>
+<span class="normal">4848</span>
+<span class="normal">4849</span>
+<span class="normal">4850</span>
+<span class="normal">4851</span>
+<span class="normal">4852</span>
+<span class="normal">4853</span>
+<span class="normal">4854</span>
+<span class="normal">4855</span>
+<span class="normal">4856</span>
+<span class="normal">4857</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sample_at_points</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">xyz_points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;linear&quot;</span><span class="p">,</span>
@@ -14534,23 +14569,7 @@ than once.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4843</span>
-<span class="normal">4844</span>
-<span class="normal">4845</span>
-<span class="normal">4846</span>
-<span class="normal">4847</span>
-<span class="normal">4848</span>
-<span class="normal">4849</span>
-<span class="normal">4850</span>
-<span class="normal">4851</span>
-<span class="normal">4852</span>
-<span class="normal">4853</span>
-<span class="normal">4854</span>
-<span class="normal">4855</span>
-<span class="normal">4856</span>
-<span class="normal">4857</span>
-<span class="normal">4858</span>
-<span class="normal">4859</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4859</span>
 <span class="normal">4860</span>
 <span class="normal">4861</span>
 <span class="normal">4862</span>
@@ -14681,7 +14700,23 @@ than once.</p>
 <span class="normal">4987</span>
 <span class="normal">4988</span>
 <span class="normal">4989</span>
-<span class="normal">4990</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_transform</span><span class="p">(</span>
+<span class="normal">4990</span>
+<span class="normal">4991</span>
+<span class="normal">4992</span>
+<span class="normal">4993</span>
+<span class="normal">4994</span>
+<span class="normal">4995</span>
+<span class="normal">4996</span>
+<span class="normal">4997</span>
+<span class="normal">4998</span>
+<span class="normal">4999</span>
+<span class="normal">5000</span>
+<span class="normal">5001</span>
+<span class="normal">5002</span>
+<span class="normal">5003</span>
+<span class="normal">5004</span>
+<span class="normal">5005</span>
+<span class="normal">5006</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_transform</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="o">*</span><span class="n">transforms</span><span class="p">:</span> <span class="n">Transform</span><span class="p">,</span>
     <span class="n">ref_znimg</span><span class="p">:</span> <span class="s2">&quot;ZarrNii&quot;</span><span class="p">,</span>
@@ -14904,23 +14939,7 @@ zooming, otherwise to this image's chunks.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4992</span>
-<span class="normal">4993</span>
-<span class="normal">4994</span>
-<span class="normal">4995</span>
-<span class="normal">4996</span>
-<span class="normal">4997</span>
-<span class="normal">4998</span>
-<span class="normal">4999</span>
-<span class="normal">5000</span>
-<span class="normal">5001</span>
-<span class="normal">5002</span>
-<span class="normal">5003</span>
-<span class="normal">5004</span>
-<span class="normal">5005</span>
-<span class="normal">5006</span>
-<span class="normal">5007</span>
-<span class="normal">5008</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5008</span>
 <span class="normal">5009</span>
 <span class="normal">5010</span>
 <span class="normal">5011</span>
@@ -14968,7 +14987,23 @@ zooming, otherwise to this image's chunks.</p>
 <span class="normal">5053</span>
 <span class="normal">5054</span>
 <span class="normal">5055</span>
-<span class="normal">5056</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ref_grid</span><span class="p">(</span>
+<span class="normal">5056</span>
+<span class="normal">5057</span>
+<span class="normal">5058</span>
+<span class="normal">5059</span>
+<span class="normal">5060</span>
+<span class="normal">5061</span>
+<span class="normal">5062</span>
+<span class="normal">5063</span>
+<span class="normal">5064</span>
+<span class="normal">5065</span>
+<span class="normal">5066</span>
+<span class="normal">5067</span>
+<span class="normal">5068</span>
+<span class="normal">5069</span>
+<span class="normal">5070</span>
+<span class="normal">5071</span>
+<span class="normal">5072</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ref_grid</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">zoom</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
     <span class="n">chunks</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -15256,23 +15291,7 @@ without reading levels back from the store, for remote stores
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5059</span>
-<span class="normal">5060</span>
-<span class="normal">5061</span>
-<span class="normal">5062</span>
-<span class="normal">5063</span>
-<span class="normal">5064</span>
-<span class="normal">5065</span>
-<span class="normal">5066</span>
-<span class="normal">5067</span>
-<span class="normal">5068</span>
-<span class="normal">5069</span>
-<span class="normal">5070</span>
-<span class="normal">5071</span>
-<span class="normal">5072</span>
-<span class="normal">5073</span>
-<span class="normal">5074</span>
-<span class="normal">5075</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5075</span>
 <span class="normal">5076</span>
 <span class="normal">5077</span>
 <span class="normal">5078</span>
@@ -15442,7 +15461,23 @@ without reading levels back from the store, for remote stores
 <span class="normal">5242</span>
 <span class="normal">5243</span>
 <span class="normal">5244</span>
-<span class="normal">5245</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_ome_zarr</span><span class="p">(</span>
+<span class="normal">5245</span>
+<span class="normal">5246</span>
+<span class="normal">5247</span>
+<span class="normal">5248</span>
+<span class="normal">5249</span>
+<span class="normal">5250</span>
+<span class="normal">5251</span>
+<span class="normal">5252</span>
+<span class="normal">5253</span>
+<span class="normal">5254</span>
+<span class="normal">5255</span>
+<span class="normal">5256</span>
+<span class="normal">5257</span>
+<span class="normal">5258</span>
+<span class="normal">5259</span>
+<span class="normal">5260</span>
+<span class="normal">5261</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_ome_zarr</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">store_or_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
     <span class="n">max_layer</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;auto&quot;</span><span class="p">,</span>
@@ -15759,23 +15794,7 @@ supported in NIfTI output, but multiple channels are supported)</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5247</span>
-<span class="normal">5248</span>
-<span class="normal">5249</span>
-<span class="normal">5250</span>
-<span class="normal">5251</span>
-<span class="normal">5252</span>
-<span class="normal">5253</span>
-<span class="normal">5254</span>
-<span class="normal">5255</span>
-<span class="normal">5256</span>
-<span class="normal">5257</span>
-<span class="normal">5258</span>
-<span class="normal">5259</span>
-<span class="normal">5260</span>
-<span class="normal">5261</span>
-<span class="normal">5262</span>
-<span class="normal">5263</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5263</span>
 <span class="normal">5264</span>
 <span class="normal">5265</span>
 <span class="normal">5266</span>
@@ -15958,7 +15977,23 @@ supported in NIfTI output, but multiple channels are supported)</p>
 <span class="normal">5443</span>
 <span class="normal">5444</span>
 <span class="normal">5445</span>
-<span class="normal">5446</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_nifti</span><span class="p">(</span>
+<span class="normal">5446</span>
+<span class="normal">5447</span>
+<span class="normal">5448</span>
+<span class="normal">5449</span>
+<span class="normal">5450</span>
+<span class="normal">5451</span>
+<span class="normal">5452</span>
+<span class="normal">5453</span>
+<span class="normal">5454</span>
+<span class="normal">5455</span>
+<span class="normal">5456</span>
+<span class="normal">5457</span>
+<span class="normal">5458</span>
+<span class="normal">5459</span>
+<span class="normal">5460</span>
+<span class="normal">5461</span>
+<span class="normal">5462</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_nifti</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">filename</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">convert_units_to_mm</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
@@ -16324,23 +16359,7 @@ or if dtype is not supported</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5448</span>
-<span class="normal">5449</span>
-<span class="normal">5450</span>
-<span class="normal">5451</span>
-<span class="normal">5452</span>
-<span class="normal">5453</span>
-<span class="normal">5454</span>
-<span class="normal">5455</span>
-<span class="normal">5456</span>
-<span class="normal">5457</span>
-<span class="normal">5458</span>
-<span class="normal">5459</span>
-<span class="normal">5460</span>
-<span class="normal">5461</span>
-<span class="normal">5462</span>
-<span class="normal">5463</span>
-<span class="normal">5464</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5464</span>
 <span class="normal">5465</span>
 <span class="normal">5466</span>
 <span class="normal">5467</span>
@@ -16602,7 +16621,23 @@ or if dtype is not supported</p>
 <span class="normal">5723</span>
 <span class="normal">5724</span>
 <span class="normal">5725</span>
-<span class="normal">5726</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_tiff_stack</span><span class="p">(</span>
+<span class="normal">5726</span>
+<span class="normal">5727</span>
+<span class="normal">5728</span>
+<span class="normal">5729</span>
+<span class="normal">5730</span>
+<span class="normal">5731</span>
+<span class="normal">5732</span>
+<span class="normal">5733</span>
+<span class="normal">5734</span>
+<span class="normal">5735</span>
+<span class="normal">5736</span>
+<span class="normal">5737</span>
+<span class="normal">5738</span>
+<span class="normal">5739</span>
+<span class="normal">5740</span>
+<span class="normal">5741</span>
+<span class="normal">5742</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_tiff_stack</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">filename_pattern</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">channel</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -17087,23 +17122,7 @@ space unit.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5728</span>
-<span class="normal">5729</span>
-<span class="normal">5730</span>
-<span class="normal">5731</span>
-<span class="normal">5732</span>
-<span class="normal">5733</span>
-<span class="normal">5734</span>
-<span class="normal">5735</span>
-<span class="normal">5736</span>
-<span class="normal">5737</span>
-<span class="normal">5738</span>
-<span class="normal">5739</span>
-<span class="normal">5740</span>
-<span class="normal">5741</span>
-<span class="normal">5742</span>
-<span class="normal">5743</span>
-<span class="normal">5744</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5744</span>
 <span class="normal">5745</span>
 <span class="normal">5746</span>
 <span class="normal">5747</span>
@@ -17334,7 +17353,23 @@ space unit.</p>
 <span class="normal">5972</span>
 <span class="normal">5973</span>
 <span class="normal">5974</span>
-<span class="normal">5975</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">5975</span>
+<span class="normal">5976</span>
+<span class="normal">5977</span>
+<span class="normal">5978</span>
+<span class="normal">5979</span>
+<span class="normal">5980</span>
+<span class="normal">5981</span>
+<span class="normal">5982</span>
+<span class="normal">5983</span>
+<span class="normal">5984</span>
+<span class="normal">5985</span>
+<span class="normal">5986</span>
+<span class="normal">5987</span>
+<span class="normal">5988</span>
+<span class="normal">5989</span>
+<span class="normal">5990</span>
+<span class="normal">5991</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_imaris</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -17836,23 +17871,7 @@ space unit.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5977</span>
-<span class="normal">5978</span>
-<span class="normal">5979</span>
-<span class="normal">5980</span>
-<span class="normal">5981</span>
-<span class="normal">5982</span>
-<span class="normal">5983</span>
-<span class="normal">5984</span>
-<span class="normal">5985</span>
-<span class="normal">5986</span>
-<span class="normal">5987</span>
-<span class="normal">5988</span>
-<span class="normal">5989</span>
-<span class="normal">5990</span>
-<span class="normal">5991</span>
-<span class="normal">5992</span>
-<span class="normal">5993</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5993</span>
 <span class="normal">5994</span>
 <span class="normal">5995</span>
 <span class="normal">5996</span>
@@ -18159,7 +18178,23 @@ space unit.</p>
 <span class="normal">6297</span>
 <span class="normal">6298</span>
 <span class="normal">6299</span>
-<span class="normal">6300</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">6300</span>
+<span class="normal">6301</span>
+<span class="normal">6302</span>
+<span class="normal">6303</span>
+<span class="normal">6304</span>
+<span class="normal">6305</span>
+<span class="normal">6306</span>
+<span class="normal">6307</span>
+<span class="normal">6308</span>
+<span class="normal">6309</span>
+<span class="normal">6310</span>
+<span class="normal">6311</span>
+<span class="normal">6312</span>
+<span class="normal">6313</span>
+<span class="normal">6314</span>
+<span class="normal">6315</span>
+<span class="normal">6316</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_tif_stack</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">paths</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span>
@@ -18644,23 +18679,7 @@ voxel spacings are set to the parsed pixel size; the <em>z</em> spacing is
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">6302</span>
-<span class="normal">6303</span>
-<span class="normal">6304</span>
-<span class="normal">6305</span>
-<span class="normal">6306</span>
-<span class="normal">6307</span>
-<span class="normal">6308</span>
-<span class="normal">6309</span>
-<span class="normal">6310</span>
-<span class="normal">6311</span>
-<span class="normal">6312</span>
-<span class="normal">6313</span>
-<span class="normal">6314</span>
-<span class="normal">6315</span>
-<span class="normal">6316</span>
-<span class="normal">6317</span>
-<span class="normal">6318</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">6318</span>
 <span class="normal">6319</span>
 <span class="normal">6320</span>
 <span class="normal">6321</span>
@@ -18772,7 +18791,23 @@ voxel spacings are set to the parsed pixel size; the <em>z</em> spacing is
 <span class="normal">6427</span>
 <span class="normal">6428</span>
 <span class="normal">6429</span>
-<span class="normal">6430</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">6430</span>
+<span class="normal">6431</span>
+<span class="normal">6432</span>
+<span class="normal">6433</span>
+<span class="normal">6434</span>
+<span class="normal">6435</span>
+<span class="normal">6436</span>
+<span class="normal">6437</span>
+<span class="normal">6438</span>
+<span class="normal">6439</span>
+<span class="normal">6440</span>
+<span class="normal">6441</span>
+<span class="normal">6442</span>
+<span class="normal">6443</span>
+<span class="normal">6444</span>
+<span class="normal">6445</span>
+<span class="normal">6446</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_bmit_recon</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">scan_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -19148,23 +19183,7 @@ space unit.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">6432</span>
-<span class="normal">6433</span>
-<span class="normal">6434</span>
-<span class="normal">6435</span>
-<span class="normal">6436</span>
-<span class="normal">6437</span>
-<span class="normal">6438</span>
-<span class="normal">6439</span>
-<span class="normal">6440</span>
-<span class="normal">6441</span>
-<span class="normal">6442</span>
-<span class="normal">6443</span>
-<span class="normal">6444</span>
-<span class="normal">6445</span>
-<span class="normal">6446</span>
-<span class="normal">6447</span>
-<span class="normal">6448</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">6448</span>
 <span class="normal">6449</span>
 <span class="normal">6450</span>
 <span class="normal">6451</span>
@@ -19453,7 +19472,23 @@ space unit.</p>
 <span class="normal">6734</span>
 <span class="normal">6735</span>
 <span class="normal">6736</span>
-<span class="normal">6737</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
+<span class="normal">6737</span>
+<span class="normal">6738</span>
+<span class="normal">6739</span>
+<span class="normal">6740</span>
+<span class="normal">6741</span>
+<span class="normal">6742</span>
+<span class="normal">6743</span>
+<span class="normal">6744</span>
+<span class="normal">6745</span>
+<span class="normal">6746</span>
+<span class="normal">6747</span>
+<span class="normal">6748</span>
+<span class="normal">6749</span>
+<span class="normal">6750</span>
+<span class="normal">6751</span>
+<span class="normal">6752</span>
+<span class="normal">6753</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_ome_tif</span><span class="p">(</span>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -19844,29 +19879,15 @@ All attributes use byte-array encoding as required by Imaris.</p>
   <ul>
 <li>Imaris files are always saved in ZYX axis order</li>
 <li>Automatic axis reordering from XYZ to ZYX if needed</li>
-<li>Spatial transformations and metadata are preserved</li>
+<li>Voxel sizes are converted from <code>axes_units</code> (mm if not set) to
+  micrometers, the unit declared in the file</li>
+<li>The origin is not preserved: the extents are centred on 0</li>
 </ul>
 </details>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">6739</span>
-<span class="normal">6740</span>
-<span class="normal">6741</span>
-<span class="normal">6742</span>
-<span class="normal">6743</span>
-<span class="normal">6744</span>
-<span class="normal">6745</span>
-<span class="normal">6746</span>
-<span class="normal">6747</span>
-<span class="normal">6748</span>
-<span class="normal">6749</span>
-<span class="normal">6750</span>
-<span class="normal">6751</span>
-<span class="normal">6752</span>
-<span class="normal">6753</span>
-<span class="normal">6754</span>
-<span class="normal">6755</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">6755</span>
 <span class="normal">6756</span>
 <span class="normal">6757</span>
 <span class="normal">6758</span>
@@ -20159,7 +20180,23 @@ All attributes use byte-array encoding as required by Imaris.</p>
 <span class="normal">7045</span>
 <span class="normal">7046</span>
 <span class="normal">7047</span>
-<span class="normal">7048</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_imaris</span><span class="p">(</span>
+<span class="normal">7048</span>
+<span class="normal">7049</span>
+<span class="normal">7050</span>
+<span class="normal">7051</span>
+<span class="normal">7052</span>
+<span class="normal">7053</span>
+<span class="normal">7054</span>
+<span class="normal">7055</span>
+<span class="normal">7056</span>
+<span class="normal">7057</span>
+<span class="normal">7058</span>
+<span class="normal">7059</span>
+<span class="normal">7060</span>
+<span class="normal">7061</span>
+<span class="normal">7062</span>
+<span class="normal">7063</span>
+<span class="normal">7064</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_imaris</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">compression</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;gzip&quot;</span><span class="p">,</span> <span class="n">compression_opts</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">6</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -20183,7 +20220,9 @@ All attributes use byte-array encoding as required by Imaris.</p>
 <span class="sd">    Notes:</span>
 <span class="sd">        - Imaris files are always saved in ZYX axis order</span>
 <span class="sd">        - Automatic axis reordering from XYZ to ZYX if needed</span>
-<span class="sd">        - Spatial transformations and metadata are preserved</span>
+<span class="sd">        - Voxel sizes are converted from ``axes_units`` (mm if not set) to</span>
+<span class="sd">          micrometers, the unit declared in the file</span>
+<span class="sd">        - The origin is not preserved: the extents are centred on 0</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">h5py</span>
@@ -20208,6 +20247,14 @@ All attributes use byte-array encoding as required by Imaris.</p>
     <span class="k">def</span><span class="w"> </span><span class="nf">_string_to_byte_array</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert string to byte array as required by Imaris.&quot;&quot;&quot;</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">c</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">s</span><span class="p">])</span>
+
+    <span class="c1"># Voxel sizes in um, the unit declared in the file</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">ngff_image_to_save</span><span class="o">.</span><span class="n">scale</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">sx</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">sz</span> <span class="o">=</span> <span class="n">_convert_physical_coords_units</span><span class="p">(</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">for</span> <span class="n">dim</span> <span class="ow">in</span> <span class="s2">&quot;xyz&quot;</span><span class="p">),</span>
+        <span class="n">ngff_image_to_save</span><span class="o">.</span><span class="n">axes_units</span><span class="p">,</span>
+        <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="s2">&quot;xyz&quot;</span><span class="p">,</span> <span class="s2">&quot;micrometer&quot;</span><span class="p">),</span>
+    <span class="p">)</span>
 
     <span class="c1"># Get data and metadata</span>
     <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">ngff_image_to_save</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="s2">&quot;compute&quot;</span><span class="p">):</span>
@@ -20301,17 +20348,7 @@ All attributes use byte-array encoding as required by Imaris.</p>
                 <span class="s2">&quot;Histogram&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">hist_data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)</span>
             <span class="p">)</span>
 
-        <span class="c1"># Get spacing directly from scale dictionary with proper XYZ order</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="c1"># Extract voxel sizes directly from ngff_image scale dictionary</span>
-            <span class="c1"># This ensures we get X, Y, Z in the correct order regardless of axes_order</span>
-            <span class="n">sx</span> <span class="o">=</span> <span class="n">ngff_image_to_save</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-            <span class="n">sy</span> <span class="o">=</span> <span class="n">ngff_image_to_save</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-            <span class="n">sz</span> <span class="o">=</span> <span class="n">ngff_image_to_save</span><span class="o">.</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;z&quot;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-        <span class="k">except</span><span class="p">:</span>
-            <span class="n">sx</span> <span class="o">=</span> <span class="n">sy</span> <span class="o">=</span> <span class="n">sz</span> <span class="o">=</span> <span class="mf">1.0</span>
-
-        <span class="c1"># Calculate extents (physical coordinates)</span>
+        <span class="c1"># Calculate extents (physical coordinates, in um)</span>
         <span class="n">ext_x</span> <span class="o">=</span> <span class="n">sx</span> <span class="o">*</span> <span class="n">x</span>
         <span class="n">ext_y</span> <span class="o">=</span> <span class="n">sy</span> <span class="o">*</span> <span class="n">y</span>
         <span class="n">ext_z</span> <span class="o">=</span> <span class="n">sz</span> <span class="o">*</span> <span class="n">z</span>
@@ -20503,23 +20540,7 @@ All attributes use byte-array encoding as required by Imaris.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7131</span>
-<span class="normal">7132</span>
-<span class="normal">7133</span>
-<span class="normal">7134</span>
-<span class="normal">7135</span>
-<span class="normal">7136</span>
-<span class="normal">7137</span>
-<span class="normal">7138</span>
-<span class="normal">7139</span>
-<span class="normal">7140</span>
-<span class="normal">7141</span>
-<span class="normal">7142</span>
-<span class="normal">7143</span>
-<span class="normal">7144</span>
-<span class="normal">7145</span>
-<span class="normal">7146</span>
-<span class="normal">7147</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7147</span>
 <span class="normal">7148</span>
 <span class="normal">7149</span>
 <span class="normal">7150</span>
@@ -20529,7 +20550,23 @@ All attributes use byte-array encoding as required by Imaris.</p>
 <span class="normal">7154</span>
 <span class="normal">7155</span>
 <span class="normal">7156</span>
-<span class="normal">7157</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ZarrNii&quot;</span><span class="p">:</span>
+<span class="normal">7157</span>
+<span class="normal">7158</span>
+<span class="normal">7159</span>
+<span class="normal">7160</span>
+<span class="normal">7161</span>
+<span class="normal">7162</span>
+<span class="normal">7163</span>
+<span class="normal">7164</span>
+<span class="normal">7165</span>
+<span class="normal">7166</span>
+<span class="normal">7167</span>
+<span class="normal">7168</span>
+<span class="normal">7169</span>
+<span class="normal">7170</span>
+<span class="normal">7171</span>
+<span class="normal">7172</span>
+<span class="normal">7173</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ZarrNii&quot;</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Create a copy of this ZarrNii.</span>
 
@@ -20592,21 +20629,21 @@ the NgffImage with computed data.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7159</span>
-<span class="normal">7160</span>
-<span class="normal">7161</span>
-<span class="normal">7162</span>
-<span class="normal">7163</span>
-<span class="normal">7164</span>
-<span class="normal">7165</span>
-<span class="normal">7166</span>
-<span class="normal">7167</span>
-<span class="normal">7168</span>
-<span class="normal">7169</span>
-<span class="normal">7170</span>
-<span class="normal">7171</span>
-<span class="normal">7172</span>
-<span class="normal">7173</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nz</span><span class="o">.</span><span class="n">NgffImage</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7175</span>
+<span class="normal">7176</span>
+<span class="normal">7177</span>
+<span class="normal">7178</span>
+<span class="normal">7179</span>
+<span class="normal">7180</span>
+<span class="normal">7181</span>
+<span class="normal">7182</span>
+<span class="normal">7183</span>
+<span class="normal">7184</span>
+<span class="normal">7185</span>
+<span class="normal">7186</span>
+<span class="normal">7187</span>
+<span class="normal">7188</span>
+<span class="normal">7189</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nz</span><span class="o">.</span><span class="n">NgffImage</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Compute the dask array and return the underlying NgffImage.</span>
 
@@ -20656,16 +20693,16 @@ the NgffImage with computed data.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7175</span>
-<span class="normal">7176</span>
-<span class="normal">7177</span>
-<span class="normal">7178</span>
-<span class="normal">7179</span>
-<span class="normal">7180</span>
-<span class="normal">7181</span>
-<span class="normal">7182</span>
-<span class="normal">7183</span>
-<span class="normal">7184</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_orientation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7191</span>
+<span class="normal">7192</span>
+<span class="normal">7193</span>
+<span class="normal">7194</span>
+<span class="normal">7195</span>
+<span class="normal">7196</span>
+<span class="normal">7197</span>
+<span class="normal">7198</span>
+<span class="normal">7199</span>
+<span class="normal">7200</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_orientation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Get the anatomical orientation of the dataset.</span>
 
@@ -20724,29 +20761,29 @@ the NgffImage with computed data.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7186</span>
-<span class="normal">7187</span>
-<span class="normal">7188</span>
-<span class="normal">7189</span>
-<span class="normal">7190</span>
-<span class="normal">7191</span>
-<span class="normal">7192</span>
-<span class="normal">7193</span>
-<span class="normal">7194</span>
-<span class="normal">7195</span>
-<span class="normal">7196</span>
-<span class="normal">7197</span>
-<span class="normal">7198</span>
-<span class="normal">7199</span>
-<span class="normal">7200</span>
-<span class="normal">7201</span>
-<span class="normal">7202</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7202</span>
 <span class="normal">7203</span>
 <span class="normal">7204</span>
 <span class="normal">7205</span>
 <span class="normal">7206</span>
 <span class="normal">7207</span>
-<span class="normal">7208</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_zooms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="normal">7208</span>
+<span class="normal">7209</span>
+<span class="normal">7210</span>
+<span class="normal">7211</span>
+<span class="normal">7212</span>
+<span class="normal">7213</span>
+<span class="normal">7214</span>
+<span class="normal">7215</span>
+<span class="normal">7216</span>
+<span class="normal">7217</span>
+<span class="normal">7218</span>
+<span class="normal">7219</span>
+<span class="normal">7220</span>
+<span class="normal">7221</span>
+<span class="normal">7222</span>
+<span class="normal">7223</span>
+<span class="normal">7224</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_zooms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Get voxel spacing (zooms) from NgffImage scale.</span>
 
@@ -20818,29 +20855,29 @@ the NgffImage with computed data.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7210</span>
-<span class="normal">7211</span>
-<span class="normal">7212</span>
-<span class="normal">7213</span>
-<span class="normal">7214</span>
-<span class="normal">7215</span>
-<span class="normal">7216</span>
-<span class="normal">7217</span>
-<span class="normal">7218</span>
-<span class="normal">7219</span>
-<span class="normal">7220</span>
-<span class="normal">7221</span>
-<span class="normal">7222</span>
-<span class="normal">7223</span>
-<span class="normal">7224</span>
-<span class="normal">7225</span>
-<span class="normal">7226</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7226</span>
 <span class="normal">7227</span>
 <span class="normal">7228</span>
 <span class="normal">7229</span>
 <span class="normal">7230</span>
 <span class="normal">7231</span>
-<span class="normal">7232</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_origin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="normal">7232</span>
+<span class="normal">7233</span>
+<span class="normal">7234</span>
+<span class="normal">7235</span>
+<span class="normal">7236</span>
+<span class="normal">7237</span>
+<span class="normal">7238</span>
+<span class="normal">7239</span>
+<span class="normal">7240</span>
+<span class="normal">7241</span>
+<span class="normal">7242</span>
+<span class="normal">7243</span>
+<span class="normal">7244</span>
+<span class="normal">7245</span>
+<span class="normal">7246</span>
+<span class="normal">7247</span>
+<span class="normal">7248</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_origin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Get origin (translation) from NgffImage.</span>
 
@@ -20913,23 +20950,7 @@ and align it to self.orientation (if provided) using nibabel.orientations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7234</span>
-<span class="normal">7235</span>
-<span class="normal">7236</span>
-<span class="normal">7237</span>
-<span class="normal">7238</span>
-<span class="normal">7239</span>
-<span class="normal">7240</span>
-<span class="normal">7241</span>
-<span class="normal">7242</span>
-<span class="normal">7243</span>
-<span class="normal">7244</span>
-<span class="normal">7245</span>
-<span class="normal">7246</span>
-<span class="normal">7247</span>
-<span class="normal">7248</span>
-<span class="normal">7249</span>
-<span class="normal">7250</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7250</span>
 <span class="normal">7251</span>
 <span class="normal">7252</span>
 <span class="normal">7253</span>
@@ -20955,7 +20976,23 @@ and align it to self.orientation (if provided) using nibabel.orientations.</p>
 <span class="normal">7273</span>
 <span class="normal">7274</span>
 <span class="normal">7275</span>
-<span class="normal">7276</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_affine_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="normal">7276</span>
+<span class="normal">7277</span>
+<span class="normal">7278</span>
+<span class="normal">7279</span>
+<span class="normal">7280</span>
+<span class="normal">7281</span>
+<span class="normal">7282</span>
+<span class="normal">7283</span>
+<span class="normal">7284</span>
+<span class="normal">7285</span>
+<span class="normal">7286</span>
+<span class="normal">7287</span>
+<span class="normal">7288</span>
+<span class="normal">7289</span>
+<span class="normal">7290</span>
+<span class="normal">7291</span>
+<span class="normal">7292</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_affine_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axes_order</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Construct a 4x4 affine matrix from NGFF metadata (scale/translation),</span>
 <span class="sd">    and align it to self.orientation (if provided) using nibabel.orientations.</span>
@@ -21020,10 +21057,10 @@ and align it to self.orientation (if provided) using nibabel.orientations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7278</span>
-<span class="normal">7279</span>
-<span class="normal">7280</span>
-<span class="normal">7281</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_transform_ref_to_flo_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">transforms</span><span class="p">,</span> <span class="n">ref_znimg</span><span class="p">,</span> <span class="n">indices</span><span class="p">):</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7294</span>
+<span class="normal">7295</span>
+<span class="normal">7296</span>
+<span class="normal">7297</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_transform_ref_to_flo_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">transforms</span><span class="p">,</span> <span class="n">ref_znimg</span><span class="p">,</span> <span class="n">indices</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Transform indices from reference to floating space.&quot;&quot;&quot;</span>
     <span class="c1"># Placeholder implementation - would need full transform logic</span>
     <span class="k">return</span> <span class="n">indices</span>
@@ -21049,10 +21086,10 @@ and align it to self.orientation (if provided) using nibabel.orientations.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7283</span>
-<span class="normal">7284</span>
-<span class="normal">7285</span>
-<span class="normal">7286</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_transform_flo_to_ref_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">transforms</span><span class="p">,</span> <span class="n">ref_znimg</span><span class="p">,</span> <span class="n">indices</span><span class="p">):</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7299</span>
+<span class="normal">7300</span>
+<span class="normal">7301</span>
+<span class="normal">7302</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_transform_flo_to_ref_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">transforms</span><span class="p">,</span> <span class="n">ref_znimg</span><span class="p">,</span> <span class="n">indices</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Transform indices from floating to reference space.&quot;&quot;&quot;</span>
     <span class="c1"># Placeholder implementation - would need full transform logic</span>
     <span class="k">return</span> <span class="n">indices</span>
@@ -21119,23 +21156,7 @@ human-readable names for multi-channel datasets.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7288</span>
-<span class="normal">7289</span>
-<span class="normal">7290</span>
-<span class="normal">7291</span>
-<span class="normal">7292</span>
-<span class="normal">7293</span>
-<span class="normal">7294</span>
-<span class="normal">7295</span>
-<span class="normal">7296</span>
-<span class="normal">7297</span>
-<span class="normal">7298</span>
-<span class="normal">7299</span>
-<span class="normal">7300</span>
-<span class="normal">7301</span>
-<span class="normal">7302</span>
-<span class="normal">7303</span>
-<span class="normal">7304</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7304</span>
 <span class="normal">7305</span>
 <span class="normal">7306</span>
 <span class="normal">7307</span>
@@ -21149,7 +21170,23 @@ human-readable names for multi-channel datasets.</p>
 <span class="normal">7315</span>
 <span class="normal">7316</span>
 <span class="normal">7317</span>
-<span class="normal">7318</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">list_channels</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="normal">7318</span>
+<span class="normal">7319</span>
+<span class="normal">7320</span>
+<span class="normal">7321</span>
+<span class="normal">7322</span>
+<span class="normal">7323</span>
+<span class="normal">7324</span>
+<span class="normal">7325</span>
+<span class="normal">7326</span>
+<span class="normal">7327</span>
+<span class="normal">7328</span>
+<span class="normal">7329</span>
+<span class="normal">7330</span>
+<span class="normal">7331</span>
+<span class="normal">7332</span>
+<span class="normal">7333</span>
+<span class="normal">7334</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">list_channels</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Get list of available channel labels from OMERO metadata.</span>
 
 <span class="sd">    Extracts channel labels from OMERO metadata if available, providing</span>
@@ -21288,23 +21325,7 @@ channel_labels used without OMERO metadata, or if labels not found</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7320</span>
-<span class="normal">7321</span>
-<span class="normal">7322</span>
-<span class="normal">7323</span>
-<span class="normal">7324</span>
-<span class="normal">7325</span>
-<span class="normal">7326</span>
-<span class="normal">7327</span>
-<span class="normal">7328</span>
-<span class="normal">7329</span>
-<span class="normal">7330</span>
-<span class="normal">7331</span>
-<span class="normal">7332</span>
-<span class="normal">7333</span>
-<span class="normal">7334</span>
-<span class="normal">7335</span>
-<span class="normal">7336</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7336</span>
 <span class="normal">7337</span>
 <span class="normal">7338</span>
 <span class="normal">7339</span>
@@ -21383,7 +21404,23 @@ channel_labels used without OMERO metadata, or if labels not found</p>
 <span class="normal">7412</span>
 <span class="normal">7413</span>
 <span class="normal">7414</span>
-<span class="normal">7415</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">select_channels</span><span class="p">(</span>
+<span class="normal">7415</span>
+<span class="normal">7416</span>
+<span class="normal">7417</span>
+<span class="normal">7418</span>
+<span class="normal">7419</span>
+<span class="normal">7420</span>
+<span class="normal">7421</span>
+<span class="normal">7422</span>
+<span class="normal">7423</span>
+<span class="normal">7424</span>
+<span class="normal">7425</span>
+<span class="normal">7426</span>
+<span class="normal">7427</span>
+<span class="normal">7428</span>
+<span class="normal">7429</span>
+<span class="normal">7430</span>
+<span class="normal">7431</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">select_channels</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">channels</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">channel_labels</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -21528,23 +21565,7 @@ channel_labels used without OMERO metadata, or if labels not found</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7417</span>
-<span class="normal">7418</span>
-<span class="normal">7419</span>
-<span class="normal">7420</span>
-<span class="normal">7421</span>
-<span class="normal">7422</span>
-<span class="normal">7423</span>
-<span class="normal">7424</span>
-<span class="normal">7425</span>
-<span class="normal">7426</span>
-<span class="normal">7427</span>
-<span class="normal">7428</span>
-<span class="normal">7429</span>
-<span class="normal">7430</span>
-<span class="normal">7431</span>
-<span class="normal">7432</span>
-<span class="normal">7433</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7433</span>
 <span class="normal">7434</span>
 <span class="normal">7435</span>
 <span class="normal">7436</span>
@@ -21564,7 +21585,23 @@ channel_labels used without OMERO metadata, or if labels not found</p>
 <span class="normal">7450</span>
 <span class="normal">7451</span>
 <span class="normal">7452</span>
-<span class="normal">7453</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">select_timepoints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timepoints</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ZarrNii&quot;</span><span class="p">:</span>
+<span class="normal">7453</span>
+<span class="normal">7454</span>
+<span class="normal">7455</span>
+<span class="normal">7456</span>
+<span class="normal">7457</span>
+<span class="normal">7458</span>
+<span class="normal">7459</span>
+<span class="normal">7460</span>
+<span class="normal">7461</span>
+<span class="normal">7462</span>
+<span class="normal">7463</span>
+<span class="normal">7464</span>
+<span class="normal">7465</span>
+<span class="normal">7466</span>
+<span class="normal">7467</span>
+<span class="normal">7468</span>
+<span class="normal">7469</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">select_timepoints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">timepoints</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ZarrNii&quot;</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Select timepoints from the image data and return a new ZarrNii instance.</span>
 
@@ -21650,20 +21687,20 @@ channel_labels used without OMERO metadata, or if labels not found</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7455</span>
-<span class="normal">7456</span>
-<span class="normal">7457</span>
-<span class="normal">7458</span>
-<span class="normal">7459</span>
-<span class="normal">7460</span>
-<span class="normal">7461</span>
-<span class="normal">7462</span>
-<span class="normal">7463</span>
-<span class="normal">7464</span>
-<span class="normal">7465</span>
-<span class="normal">7466</span>
-<span class="normal">7467</span>
-<span class="normal">7468</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_ngff_image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nz</span><span class="o">.</span><span class="n">NgffImage</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7471</span>
+<span class="normal">7472</span>
+<span class="normal">7473</span>
+<span class="normal">7474</span>
+<span class="normal">7475</span>
+<span class="normal">7476</span>
+<span class="normal">7477</span>
+<span class="normal">7478</span>
+<span class="normal">7479</span>
+<span class="normal">7480</span>
+<span class="normal">7481</span>
+<span class="normal">7482</span>
+<span class="normal">7483</span>
+<span class="normal">7484</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_ngff_image</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nz</span><span class="o">.</span><span class="n">NgffImage</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Convert to NgffImage object.</span>
 
@@ -21744,23 +21781,7 @@ with <code>@hookimpl</code> from :mod:<code>zarrnii.plugins</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7470</span>
-<span class="normal">7471</span>
-<span class="normal">7472</span>
-<span class="normal">7473</span>
-<span class="normal">7474</span>
-<span class="normal">7475</span>
-<span class="normal">7476</span>
-<span class="normal">7477</span>
-<span class="normal">7478</span>
-<span class="normal">7479</span>
-<span class="normal">7480</span>
-<span class="normal">7481</span>
-<span class="normal">7482</span>
-<span class="normal">7483</span>
-<span class="normal">7484</span>
-<span class="normal">7485</span>
-<span class="normal">7486</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7486</span>
 <span class="normal">7487</span>
 <span class="normal">7488</span>
 <span class="normal">7489</span>
@@ -21816,7 +21837,23 @@ with <code>@hookimpl</code> from :mod:<code>zarrnii.plugins</code>.</p>
 <span class="normal">7539</span>
 <span class="normal">7540</span>
 <span class="normal">7541</span>
-<span class="normal">7542</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment</span><span class="p">(</span>
+<span class="normal">7542</span>
+<span class="normal">7543</span>
+<span class="normal">7544</span>
+<span class="normal">7545</span>
+<span class="normal">7546</span>
+<span class="normal">7547</span>
+<span class="normal">7548</span>
+<span class="normal">7549</span>
+<span class="normal">7550</span>
+<span class="normal">7551</span>
+<span class="normal">7552</span>
+<span class="normal">7553</span>
+<span class="normal">7554</span>
+<span class="normal">7555</span>
+<span class="normal">7556</span>
+<span class="normal">7557</span>
+<span class="normal">7558</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">plugin</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ZarrNii&quot;</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -21950,26 +21987,26 @@ This computes the threshold locally for each processing block.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7544</span>
-<span class="normal">7545</span>
-<span class="normal">7546</span>
-<span class="normal">7547</span>
-<span class="normal">7548</span>
-<span class="normal">7549</span>
-<span class="normal">7550</span>
-<span class="normal">7551</span>
-<span class="normal">7552</span>
-<span class="normal">7553</span>
-<span class="normal">7554</span>
-<span class="normal">7555</span>
-<span class="normal">7556</span>
-<span class="normal">7557</span>
-<span class="normal">7558</span>
-<span class="normal">7559</span>
-<span class="normal">7560</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7560</span>
 <span class="normal">7561</span>
 <span class="normal">7562</span>
-<span class="normal">7563</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_otsu</span><span class="p">(</span>
+<span class="normal">7563</span>
+<span class="normal">7564</span>
+<span class="normal">7565</span>
+<span class="normal">7566</span>
+<span class="normal">7567</span>
+<span class="normal">7568</span>
+<span class="normal">7569</span>
+<span class="normal">7570</span>
+<span class="normal">7571</span>
+<span class="normal">7572</span>
+<span class="normal">7573</span>
+<span class="normal">7574</span>
+<span class="normal">7575</span>
+<span class="normal">7576</span>
+<span class="normal">7577</span>
+<span class="normal">7578</span>
+<span class="normal">7579</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_otsu</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">nbins</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ZarrNii&quot;</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
@@ -22072,23 +22109,7 @@ If False, pixels &gt; threshold are labeled as foreground.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7565</span>
-<span class="normal">7566</span>
-<span class="normal">7567</span>
-<span class="normal">7568</span>
-<span class="normal">7569</span>
-<span class="normal">7570</span>
-<span class="normal">7571</span>
-<span class="normal">7572</span>
-<span class="normal">7573</span>
-<span class="normal">7574</span>
-<span class="normal">7575</span>
-<span class="normal">7576</span>
-<span class="normal">7577</span>
-<span class="normal">7578</span>
-<span class="normal">7579</span>
-<span class="normal">7580</span>
-<span class="normal">7581</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7581</span>
 <span class="normal">7582</span>
 <span class="normal">7583</span>
 <span class="normal">7584</span>
@@ -22107,7 +22128,23 @@ If False, pixels &gt; threshold are labeled as foreground.</p>
 <span class="normal">7597</span>
 <span class="normal">7598</span>
 <span class="normal">7599</span>
-<span class="normal">7600</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_threshold</span><span class="p">(</span>
+<span class="normal">7600</span>
+<span class="normal">7601</span>
+<span class="normal">7602</span>
+<span class="normal">7603</span>
+<span class="normal">7604</span>
+<span class="normal">7605</span>
+<span class="normal">7606</span>
+<span class="normal">7607</span>
+<span class="normal">7608</span>
+<span class="normal">7609</span>
+<span class="normal">7610</span>
+<span class="normal">7611</span>
+<span class="normal">7612</span>
+<span class="normal">7613</span>
+<span class="normal">7614</span>
+<span class="normal">7615</span>
+<span class="normal">7616</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_threshold</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">thresholds</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span>
     <span class="n">inclusive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
@@ -22255,23 +22292,7 @@ where mask &gt; 0 are included in histogram computation</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7602</span>
-<span class="normal">7603</span>
-<span class="normal">7604</span>
-<span class="normal">7605</span>
-<span class="normal">7606</span>
-<span class="normal">7607</span>
-<span class="normal">7608</span>
-<span class="normal">7609</span>
-<span class="normal">7610</span>
-<span class="normal">7611</span>
-<span class="normal">7612</span>
-<span class="normal">7613</span>
-<span class="normal">7614</span>
-<span class="normal">7615</span>
-<span class="normal">7616</span>
-<span class="normal">7617</span>
-<span class="normal">7618</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7618</span>
 <span class="normal">7619</span>
 <span class="normal">7620</span>
 <span class="normal">7621</span>
@@ -22295,7 +22316,23 @@ where mask &gt; 0 are included in histogram computation</p>
 <span class="normal">7639</span>
 <span class="normal">7640</span>
 <span class="normal">7641</span>
-<span class="normal">7642</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_histogram</span><span class="p">(</span>
+<span class="normal">7642</span>
+<span class="normal">7643</span>
+<span class="normal">7644</span>
+<span class="normal">7645</span>
+<span class="normal">7646</span>
+<span class="normal">7647</span>
+<span class="normal">7648</span>
+<span class="normal">7649</span>
+<span class="normal">7650</span>
+<span class="normal">7651</span>
+<span class="normal">7652</span>
+<span class="normal">7653</span>
+<span class="normal">7654</span>
+<span class="normal">7655</span>
+<span class="normal">7656</span>
+<span class="normal">7657</span>
+<span class="normal">7658</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_histogram</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">bins</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="nb">range</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -22467,23 +22504,7 @@ object showing the histogram with annotated threshold lines.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7644</span>
-<span class="normal">7645</span>
-<span class="normal">7646</span>
-<span class="normal">7647</span>
-<span class="normal">7648</span>
-<span class="normal">7649</span>
-<span class="normal">7650</span>
-<span class="normal">7651</span>
-<span class="normal">7652</span>
-<span class="normal">7653</span>
-<span class="normal">7654</span>
-<span class="normal">7655</span>
-<span class="normal">7656</span>
-<span class="normal">7657</span>
-<span class="normal">7658</span>
-<span class="normal">7659</span>
-<span class="normal">7660</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7660</span>
 <span class="normal">7661</span>
 <span class="normal">7662</span>
 <span class="normal">7663</span>
@@ -22538,7 +22559,23 @@ object showing the histogram with annotated threshold lines.</p>
 <span class="normal">7712</span>
 <span class="normal">7713</span>
 <span class="normal">7714</span>
-<span class="normal">7715</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_otsu_thresholds</span><span class="p">(</span>
+<span class="normal">7715</span>
+<span class="normal">7716</span>
+<span class="normal">7717</span>
+<span class="normal">7718</span>
+<span class="normal">7719</span>
+<span class="normal">7720</span>
+<span class="normal">7721</span>
+<span class="normal">7722</span>
+<span class="normal">7723</span>
+<span class="normal">7724</span>
+<span class="normal">7725</span>
+<span class="normal">7726</span>
+<span class="normal">7727</span>
+<span class="normal">7728</span>
+<span class="normal">7729</span>
+<span class="normal">7730</span>
+<span class="normal">7731</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_otsu_thresholds</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">classes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
     <span class="n">bins</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -22791,23 +22828,7 @@ Tuple of (mip_list, slab_info_list) where:
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7717</span>
-<span class="normal">7718</span>
-<span class="normal">7719</span>
-<span class="normal">7720</span>
-<span class="normal">7721</span>
-<span class="normal">7722</span>
-<span class="normal">7723</span>
-<span class="normal">7724</span>
-<span class="normal">7725</span>
-<span class="normal">7726</span>
-<span class="normal">7727</span>
-<span class="normal">7728</span>
-<span class="normal">7729</span>
-<span class="normal">7730</span>
-<span class="normal">7731</span>
-<span class="normal">7732</span>
-<span class="normal">7733</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7733</span>
 <span class="normal">7734</span>
 <span class="normal">7735</span>
 <span class="normal">7736</span>
@@ -22895,7 +22916,23 @@ Tuple of (mip_list, slab_info_list) where:
 <span class="normal">7818</span>
 <span class="normal">7819</span>
 <span class="normal">7820</span>
-<span class="normal">7821</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_mip</span><span class="p">(</span>
+<span class="normal">7821</span>
+<span class="normal">7822</span>
+<span class="normal">7823</span>
+<span class="normal">7824</span>
+<span class="normal">7825</span>
+<span class="normal">7826</span>
+<span class="normal">7827</span>
+<span class="normal">7828</span>
+<span class="normal">7829</span>
+<span class="normal">7830</span>
+<span class="normal">7831</span>
+<span class="normal">7832</span>
+<span class="normal">7833</span>
+<span class="normal">7834</span>
+<span class="normal">7835</span>
+<span class="normal">7836</span>
+<span class="normal">7837</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_mip</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">plane</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;axial&quot;</span><span class="p">,</span>
     <span class="n">slab_thickness_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
@@ -23195,23 +23232,7 @@ If output_path is provided, writes to Parquet file and returns None.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7823</span>
-<span class="normal">7824</span>
-<span class="normal">7825</span>
-<span class="normal">7826</span>
-<span class="normal">7827</span>
-<span class="normal">7828</span>
-<span class="normal">7829</span>
-<span class="normal">7830</span>
-<span class="normal">7831</span>
-<span class="normal">7832</span>
-<span class="normal">7833</span>
-<span class="normal">7834</span>
-<span class="normal">7835</span>
-<span class="normal">7836</span>
-<span class="normal">7837</span>
-<span class="normal">7838</span>
-<span class="normal">7839</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7839</span>
 <span class="normal">7840</span>
 <span class="normal">7841</span>
 <span class="normal">7842</span>
@@ -23322,7 +23343,23 @@ If output_path is provided, writes to Parquet file and returns None.</p>
 <span class="normal">7947</span>
 <span class="normal">7948</span>
 <span class="normal">7949</span>
-<span class="normal">7950</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_region_properties</span><span class="p">(</span>
+<span class="normal">7950</span>
+<span class="normal">7951</span>
+<span class="normal">7952</span>
+<span class="normal">7953</span>
+<span class="normal">7954</span>
+<span class="normal">7955</span>
+<span class="normal">7956</span>
+<span class="normal">7957</span>
+<span class="normal">7958</span>
+<span class="normal">7959</span>
+<span class="normal">7960</span>
+<span class="normal">7961</span>
+<span class="normal">7962</span>
+<span class="normal">7963</span>
+<span class="normal">7964</span>
+<span class="normal">7965</span>
+<span class="normal">7966</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_region_properties</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">output_properties</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">depth</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
@@ -23635,23 +23672,7 @@ also supplied, or if the plugin is missing the required hooks.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7952</span>
-<span class="normal">7953</span>
-<span class="normal">7954</span>
-<span class="normal">7955</span>
-<span class="normal">7956</span>
-<span class="normal">7957</span>
-<span class="normal">7958</span>
-<span class="normal">7959</span>
-<span class="normal">7960</span>
-<span class="normal">7961</span>
-<span class="normal">7962</span>
-<span class="normal">7963</span>
-<span class="normal">7964</span>
-<span class="normal">7965</span>
-<span class="normal">7966</span>
-<span class="normal">7967</span>
-<span class="normal">7968</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">7968</span>
 <span class="normal">7969</span>
 <span class="normal">7970</span>
 <span class="normal">7971</span>
@@ -23841,7 +23862,23 @@ also supplied, or if the plugin is missing the required hooks.</p>
 <span class="normal">8155</span>
 <span class="normal">8156</span>
 <span class="normal">8157</span>
-<span class="normal">8158</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_scaled_processing</span><span class="p">(</span>
+<span class="normal">8158</span>
+<span class="normal">8159</span>
+<span class="normal">8160</span>
+<span class="normal">8161</span>
+<span class="normal">8162</span>
+<span class="normal">8163</span>
+<span class="normal">8164</span>
+<span class="normal">8165</span>
+<span class="normal">8166</span>
+<span class="normal">8167</span>
+<span class="normal">8168</span>
+<span class="normal">8169</span>
+<span class="normal">8170</span>
+<span class="normal">8171</span>
+<span class="normal">8172</span>
+<span class="normal">8173</span>
+<span class="normal">8174</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">apply_scaled_processing</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">plugin</span><span class="p">,</span>
     <span class="n">downsample_factor</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
@@ -24094,23 +24131,7 @@ also supplied, or if the plugin is missing the required hooks.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">8439</span>
-<span class="normal">8440</span>
-<span class="normal">8441</span>
-<span class="normal">8442</span>
-<span class="normal">8443</span>
-<span class="normal">8444</span>
-<span class="normal">8445</span>
-<span class="normal">8446</span>
-<span class="normal">8447</span>
-<span class="normal">8448</span>
-<span class="normal">8449</span>
-<span class="normal">8450</span>
-<span class="normal">8451</span>
-<span class="normal">8452</span>
-<span class="normal">8453</span>
-<span class="normal">8454</span>
-<span class="normal">8455</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">8455</span>
 <span class="normal">8456</span>
 <span class="normal">8457</span>
 <span class="normal">8458</span>
@@ -24136,7 +24157,23 @@ also supplied, or if the plugin is missing the required hooks.</p>
 <span class="normal">8478</span>
 <span class="normal">8479</span>
 <span class="normal">8480</span>
-<span class="normal">8481</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">destripe</span><span class="p">(</span>
+<span class="normal">8481</span>
+<span class="normal">8482</span>
+<span class="normal">8483</span>
+<span class="normal">8484</span>
+<span class="normal">8485</span>
+<span class="normal">8486</span>
+<span class="normal">8487</span>
+<span class="normal">8488</span>
+<span class="normal">8489</span>
+<span class="normal">8490</span>
+<span class="normal">8491</span>
+<span class="normal">8492</span>
+<span class="normal">8493</span>
+<span class="normal">8494</span>
+<span class="normal">8495</span>
+<span class="normal">8496</span>
+<span class="normal">8497</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">destripe</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">channel</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
@@ -29484,9 +29521,7 @@ one per pyramid level above level 0.  Returns an</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1569</span>
-<span class="normal">1570</span>
-<span class="normal">1571</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1571</span>
 <span class="normal">1572</span>
 <span class="normal">1573</span>
 <span class="normal">1574</span>
@@ -29506,7 +29541,9 @@ one per pyramid level above level 0.  Returns an</p>
 <span class="normal">1588</span>
 <span class="normal">1589</span>
 <span class="normal">1590</span>
-<span class="normal">1591</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_scale_factors_from_file</span><span class="p">(</span>
+<span class="normal">1591</span>
+<span class="normal">1592</span>
+<span class="normal">1593</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_scale_factors_from_file</span><span class="p">(</span>
     <span class="n">path</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="n">storage_options</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
@@ -29599,9 +29636,7 @@ one per pyramid level above level 0.  Returns an</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2225</span>
-<span class="normal">2226</span>
-<span class="normal">2227</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2227</span>
 <span class="normal">2228</span>
 <span class="normal">2229</span>
 <span class="normal">2230</span>
@@ -29661,7 +29696,9 @@ one per pyramid level above level 0.  Returns an</p>
 <span class="normal">2284</span>
 <span class="normal">2285</span>
 <span class="normal">2286</span>
-<span class="normal">2287</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_omero</span><span class="p">(</span>
+<span class="normal">2287</span>
+<span class="normal">2288</span>
+<span class="normal">2289</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_omero</span><span class="p">(</span>
     <span class="n">channel_labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">channel_colors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">channel_windows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span>
@@ -29747,9 +29784,7 @@ one per pyramid level above level 0.  Returns an</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>zarrnii/core.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2290</span>
-<span class="normal">2291</span>
-<span class="normal">2292</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2292</span>
 <span class="normal">2293</span>
 <span class="normal">2294</span>
 <span class="normal">2295</span>
@@ -29769,7 +29804,9 @@ one per pyramid level above level 0.  Returns an</p>
 <span class="normal">2309</span>
 <span class="normal">2310</span>
 <span class="normal">2311</span>
-<span class="normal">2312</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_omero_channels</span><span class="p">(</span>
+<span class="normal">2312</span>
+<span class="normal">2313</span>
+<span class="normal">2314</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_omero_channels</span><span class="p">(</span>
     <span class="n">channel_labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">channel_colors</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">channel_windows</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span>
@@ -30121,9 +30158,9 @@ as metadata</p>
     <span class="c1"># ngff-zarr writes the axes with no unit and readers take micrometer.</span>
     <span class="n">spatial_dims</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ngff_image</span><span class="o">.</span><span class="n">dims</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">)]</span>
     <span class="n">axes_units</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">ngff_image</span><span class="o">.</span><span class="n">axes_units</span> <span class="ow">or</span> <span class="p">{})</span>
-    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">d</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">axes_units</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">spatial_dims</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">axes_units</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">spatial_dims</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">spatial_dims</span><span class="p">:</span>
-            <span class="n">axes_units</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">&quot;millimeter&quot;</span><span class="p">)</span>
+            <span class="n">axes_units</span><span class="p">[</span><span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">axes_units</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;millimeter&quot;</span>
         <span class="n">ngff_image</span> <span class="o">=</span> <span class="n">_derive_ngff_image</span><span class="p">(</span>
             <span class="n">ngff_image</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">ngff_image</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">axes_units</span><span class="o">=</span><span class="n">axes_units</span>
         <span class="p">)</span>
