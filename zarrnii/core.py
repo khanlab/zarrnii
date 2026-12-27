@@ -1279,6 +1279,70 @@ def _normalize_ngff_image_to_mm(ngff_image: "nz.NgffImage") -> "nz.NgffImage":
     )
 
 
+def _to_imaris_dtype(data: np.ndarray) -> np.ndarray:
+    """Convert an image to a voxel type that Imaris files support.
+
+    Imaris files hold uint8, uint16 or float32, with one type for all channels.
+    Other integers get the smallest unsigned type that holds all their values.
+
+    Args:
+        data: The whole image, with all channels
+
+    Returns:
+        The image as uint8, uint16 or float32, with the same integer values
+        (float64 is rounded to float32)
+
+    Raises:
+        ValueError: If integer values don't fit in uint16, or if the type can't
+            be stored
+    """
+    kind, itemsize = data.dtype.kind, data.dtype.itemsize
+    if kind == "f":
+        dtype = np.float32
+    elif kind == "b" or (kind == "u" and itemsize == 1):
+        dtype = np.uint8
+    elif kind == "u" and itemsize == 2:
+        dtype = np.uint16
+    elif kind in "iu":
+        data_min, data_max = int(data.min()), int(data.max())
+        if data_min < 0 or data_max > 65535:
+            raise ValueError(
+                f"Cannot save {data.dtype} data with values from {data_min} to "
+                f"{data_max} to Imaris: integers must be in 0-65535. Convert the "
+                "data first, e.g. relabel or rescale it to fit in uint16, or use "
+                "float32 (exact for integers up to 2**24)."
+            )
+        dtype = np.uint8 if data_max <= 255 else np.uint16
+    else:
+        raise ValueError(
+            f"Cannot save {data.dtype} data to Imaris. Convert it to uint8, uint16 "
+            "or float32 first."
+        )
+    return data.astype(dtype, copy=False)
+
+
+def _imaris_channel_thumbnail(channel_data: np.ndarray, size: int = 256) -> np.ndarray:
+    """Make a size x size uint8 thumbnail of a ZYX channel.
+
+    This is the maximum projection along Z, decimated and padded with zeros. It
+    is scaled so that 0 (or the minimum, if negative) becomes 0 and the maximum
+    becomes 255.
+    """
+    mip = np.max(channel_data, axis=0)
+    step_y = max(1, mip.shape[0] // size)
+    step_x = max(1, mip.shape[1] // size)
+    mip = mip[::step_y, ::step_x][:size, :size].astype(np.float64)
+
+    low = min(0.0, mip.min())
+    value_range = mip.max() - low
+    if value_range > 0:
+        mip = (mip - low) / value_range * 255
+
+    thumbnail = np.zeros((size, size), dtype=np.uint8)
+    thumbnail[: mip.shape[0], : mip.shape[1]] = np.round(mip)
+    return thumbnail
+
+
 def _get_nifti_spatial_unit_code(unit: str) -> str:
     """Get the NIfTI spatial unit code for a given unit string.
 
@@ -6772,9 +6836,15 @@ class ZarrNii:
 
         Raises:
             ImportError: If h5py is not available
+            ValueError: If the image has integers outside 0-65535, or a type that
+                can't be stored (e.g. complex)
 
         Notes:
             - Imaris files are always saved in ZYX axis order
+            - Voxels are stored as uint8, uint16 or float32, with one type for all
+              channels. uint8, uint16 and float32 are unchanged, bool becomes
+              uint8, and other floats become float32. Other integers become uint8
+              if all values are in 0-255, or uint16 if all are in 0-65535
             - Automatic axis reordering from XYZ to ZYX if needed
             - Voxel sizes are converted from ``axes_units`` (mm if not set) to
               micrometers, the unit declared in the file
@@ -6835,6 +6905,9 @@ class ZarrNii:
                 f"Unsupported data shape: {data.shape}. Expected 3D (ZYX) or 4D (CZYX)"
             )
 
+        # One type for all channels. Raises before the file is created.
+        data = _to_imaris_dtype(data)
+
         # Create Imaris file structure exactly matching reference file
         with h5py.File(path, "w") as f:
             # Root attributes - use exact byte array format from reference
@@ -6877,20 +6950,9 @@ class ZarrNii:
                 )
 
                 # Create data dataset with proper compression
-                # Preserve original data type but ensure it's compatible with Imaris
-                if channel_data.dtype == np.float32 or channel_data.dtype == np.float64:
-                    # Keep float data as is for round-trip compatibility
-                    data_for_storage = channel_data.astype(np.float32)
-                elif channel_data.dtype in [np.uint16, np.int16]:
-                    # Keep 16-bit data as is
-                    data_for_storage = channel_data
-                else:
-                    # Convert other types to uint8
-                    data_for_storage = channel_data.astype(np.uint8)
-
                 channel_group.create_dataset(
                     "Data",
-                    data=data_for_storage,
+                    data=channel_data,
                     compression=compression,
                     compression_opts=compression_opts,
                     chunks=True,
@@ -7016,50 +7078,11 @@ class ZarrNii:
             # Create thumbnail group with proper multi-channel thumbnail
             thumbnail_group = f.create_group("Thumbnail")
 
-            # Create a combined thumbnail (256x1024 for multi-channel as in reference)
-            if n_channels > 1:
-                # Multi-channel thumbnail: concatenate channels horizontally
-                thumb_width = 256 * n_channels
-                thumbnail_data = np.zeros((256, thumb_width), dtype=np.uint8)
-
-                for c in range(n_channels):
-                    # Downsample each channel to 256x256
-                    channel_data = data[c]
-                    # Take MIP (Maximum Intensity Projection) along Z
-                    mip = np.max(channel_data, axis=0)
-                    # Resize to 256x256 (simple decimation)
-                    step_y = max(1, mip.shape[0] // 256)
-                    step_x = max(1, mip.shape[1] // 256)
-                    thumb_channel = mip[::step_y, ::step_x]
-
-                    # Pad or crop to exactly 256x256
-                    if thumb_channel.shape[0] < 256 or thumb_channel.shape[1] < 256:
-                        padded = np.zeros((256, 256), dtype=thumb_channel.dtype)
-                        h, w = thumb_channel.shape
-                        padded[:h, :w] = thumb_channel
-                        thumb_channel = padded
-                    else:
-                        thumb_channel = thumb_channel[:256, :256]
-
-                    # Place in thumbnail
-                    thumbnail_data[:, c * 256 : (c + 1) * 256] = thumb_channel
-            else:
-                # Single channel: 256x256 thumbnail
-                channel_data = data[0]
-                mip = np.max(channel_data, axis=0)
-                step_y = max(1, mip.shape[0] // 256)
-                step_x = max(1, mip.shape[1] // 256)
-                thumbnail_data = mip[::step_y, ::step_x]
-
-                if thumbnail_data.shape[0] < 256 or thumbnail_data.shape[1] < 256:
-                    padded = np.zeros((256, 256), dtype=thumbnail_data.dtype)
-                    h, w = thumbnail_data.shape
-                    padded[:h, :w] = thumbnail_data
-                    thumbnail_data = padded
-                else:
-                    thumbnail_data = thumbnail_data[:256, :256]
-
-            thumbnail_group.create_dataset("Data", data=thumbnail_data.astype(np.uint8))
+            # One 256x256 thumbnail per channel, side by side
+            thumbnail_data = np.hstack(
+                [_imaris_channel_thumbnail(channel_data) for channel_data in data]
+            )
+            thumbnail_group.create_dataset("Data", data=thumbnail_data)
 
         return path
 
