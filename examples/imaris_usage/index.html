@@ -1009,6 +1009,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#voxel-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voxel Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#compression-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1612,6 +1623,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#voxel-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voxel Types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#compression-options" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1884,6 +1906,43 @@ znimg = ZarrNii.from_darr(darr, spacing=[2.0, 1.0, 1.0])
 output_path = znimg.to_imaris(&quot;output_data.ims&quot;)
 print(f&quot;Saved to: {output_path}&quot;)
 </code></pre>
+<h3 id="voxel-types">Voxel Types</h3>
+<p>Imaris files hold <code>uint8</code>, <code>uint16</code> or <code>float32</code> voxels, with one type for all
+channels. <code>to_imaris</code> never changes integer values:</p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Stored as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uint8</code>, <code>uint16</code>, <code>float32</code></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>uint8</code></td>
+</tr>
+<tr>
+<td>other integers, all values in 0–255</td>
+<td><code>uint8</code></td>
+</tr>
+<tr>
+<td>other integers, all values in 0–65535</td>
+<td><code>uint16</code></td>
+</tr>
+<tr>
+<td>other integers with negative or larger values</td>
+<td><code>ValueError</code>: convert the data first</td>
+</tr>
+<tr>
+<td>other floats</td>
+<td><code>float32</code></td>
+</tr>
+</tbody>
+</table>
 <h3 id="compression-options">Compression Options</h3>
 <pre><code class="language-python"># Save with specific compression settings
 znimg.to_imaris(
