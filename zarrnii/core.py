@@ -1151,6 +1151,62 @@ def _convert_spatial_unit_to_mm(value: float, from_unit: Optional[str]) -> float
     return value * conversion_factors[unit_lower]
 
 
+# Unit names used in OME-TIFF, ImageJ and Imaris files
+_FILE_UNIT_TO_AXES_UNIT = {
+    "m": "meter",
+    "cm": "centimeter",
+    "mm": "millimeter",
+    "um": "micrometer",
+    "\u00b5m": "micrometer",  # micro sign
+    "\u03bcm": "micrometer",  # Greek letter mu
+    "\\u00B5m": "micrometer",  # micro sign as escaped by ImageJ
+    "micron": "micrometer",
+    "nm": "nanometer",
+}
+
+
+def _axes_unit_from_file(unit: Optional[str], source: str) -> str:
+    """Get the OME-Zarr unit name for a unit declared in an image file.
+
+    Args:
+        unit: The unit as written in the file, or ``None`` if it has none.
+        source: Where the unit comes from, for the warning.
+
+    Returns:
+        The OME-Zarr unit name. ``"micrometer"`` if the unit is missing, or if
+        it is not recognised, which also gives a warning.
+    """
+    unit = (unit or "").strip()
+    if not unit:
+        return "micrometer"
+    if unit in VALID_AXES_UNITS:
+        return unit
+    if unit not in _FILE_UNIT_TO_AXES_UNIT:
+        warnings.warn(
+            f"Unit '{unit}' of {source} is not recognised, assuming micrometer. "
+            "Use axes_units to set the unit.",
+            UserWarning,
+            stacklevel=3,
+        )
+        return "micrometer"
+    return _FILE_UNIT_TO_AXES_UNIT[unit]
+
+
+def _read_imaris_unit(path: str) -> Optional[str]:
+    """Read the unit of the voxel sizes from an Imaris file, if it has one."""
+    import h5py
+
+    with h5py.File(path, "r") as f:
+        image_info = f.get("DataSetInfo/Image")
+        unit = None if image_info is None else image_info.attrs.get("Unit")
+    if unit is None:
+        return None
+    # Imaris stores strings as arrays of single characters
+    return b"".join(
+        c if isinstance(c, bytes) else str(c).encode() for c in np.ravel(unit)
+    ).decode("utf-8", errors="replace")
+
+
 def _convert_physical_coords_units(
     xyz: Union[Tuple[float, float, float], np.ndarray],
     from_units: Optional[Dict[str, str]],
@@ -5848,7 +5904,9 @@ class ZarrNii:
             axes_units: Optional mapping of axis name to unit string (e.g.
                 ``{"x": "micrometer", "y": "micrometer", "z": "micrometer"}``).
                 All values must be valid OME-Zarr space units (see
-                :data:`VALID_AXES_UNITS`).  When ``None``, micrometer is assumed.
+                :data:`VALID_AXES_UNITS`).  When ``None``, the unit declared in
+                the file is used. Micrometer is assumed if the file has no unit,
+                or, with a warning, if its unit is not recognised.
                 **Non-mm units are automatically converted to millimeters on
                 import**; spacing is scaled accordingly and axes_units is updated
                 to ``'millimeter'``.
@@ -5869,8 +5927,6 @@ class ZarrNii:
                 space unit.
         """
 
-        if axes_units is None:
-            axes_units = {"x": "micrometer", "y": "micrometer", "z": "micrometer"}
         _validate_axes_units(axes_units)
         if downsample_near_isotropic:
             warnings.warn(
@@ -6017,6 +6073,12 @@ class ZarrNii:
 
         if data_array.ndim == 3:
             data_array = data_array[np.newaxis, ...]
+
+        if axes_units is None:
+            file_unit = _axes_unit_from_file(
+                _read_imaris_unit(path), f"the Imaris file '{path}'"
+            )
+            axes_units = dict.fromkeys("xyz", file_unit)
 
         spacing = (1.0, 1.0, 1.0)
         if hasattr(imaris_store, "resolution") and len(imaris_store.resolution) == 3:
@@ -6557,8 +6619,10 @@ class ZarrNii:
                 ``{"x": "micrometer", "y": "micrometer", "z": "micrometer"}``).
                 All values must be valid OME-Zarr space units (see
                 :data:`VALID_AXES_UNITS`).  When ``None``, the unit is inferred
-                from ``PhysicalSizeXUnit`` in the OME-XML (or ImageJ metadata),
-                defaulting to ``"micrometer"`` when no unit is present.
+                for each axis from ``PhysicalSizeX/Y/ZUnit`` in the OME-XML (or
+                for all axes from the ImageJ metadata), defaulting to
+                ``"micrometer"`` when no unit is present. A unit that is not
+                recognised is taken as micrometer, with a warning.
             downsample_near_isotropic: If True, automatically downsample
                 dimensions with smaller voxel sizes to achieve near-isotropic
                 resolution. Deprecated and will be removed in a future version.
@@ -6597,8 +6661,8 @@ class ZarrNii:
             - Spacing is read from ``PhysicalSizeX/Y/Z`` in the OME-XML, or
               from the equivalent ImageJ metadata fields when the file is in
               ImageJ format.  Falls back to 1.0 if no physical size is found.
-            - The spatial unit (``PhysicalSizeXUnit``) is mapped to the
-              corresponding OME-Zarr unit name (e.g. ``"um"`` →
+            - The spatial unit of each axis (``PhysicalSizeX/Y/ZUnit``) is
+              mapped to the corresponding OME-Zarr unit name (e.g. ``"um"`` →
               ``"micrometer"``).
             - Data are kept as a lazy Dask array backed by the TIFF file;
               they are not read into memory until explicitly computed.
@@ -6654,16 +6718,7 @@ class ZarrNii:
 
             # --- Parse physical spacing -----------------------------------------
             spacing_x, spacing_y, spacing_z = 1.0, 1.0, 1.0
-            axes_unit = "micrometer"
-
-            _ome_to_zarr_units = {
-                "um": "micrometer",
-                "µm": "micrometer",
-                "nm": "nanometer",
-                "mm": "millimeter",
-                "m": "meter",
-                "cm": "centimeter",
-            }
+            file_units = dict.fromkeys("xyz", "micrometer")
 
             if tif.is_ome and tif.ome_metadata:
                 root = ET.fromstring(tif.ome_metadata)
@@ -6674,16 +6729,25 @@ class ZarrNii:
                     spacing_x = float(pixels_elem.get("PhysicalSizeX", 1.0))
                     spacing_y = float(pixels_elem.get("PhysicalSizeY", 1.0))
                     spacing_z = float(pixels_elem.get("PhysicalSizeZ", 1.0))
-                    unit = pixels_elem.get("PhysicalSizeXUnit", "um")
-                    axes_unit = _ome_to_zarr_units.get(unit, "micrometer")
+                    if axes_units is None:
+                        for ax in "xyz":
+                            attr = f"PhysicalSize{ax.upper()}Unit"
+                            file_units[ax] = _axes_unit_from_file(
+                                pixels_elem.get(attr), f"{attr} in '{path}'"
+                            )
 
             elif tif.is_imagej and tif.imagej_metadata:
                 ij = tif.imagej_metadata
                 spacing_x = float(ij.get("physicalsizex", 1.0))
                 spacing_y = float(ij.get("physicalsizey", 1.0))
                 spacing_z = float(ij.get("physicalsizez", 1.0))
-                unit = ij.get("unit", "um")
-                axes_unit = _ome_to_zarr_units.get(unit, "micrometer")
+                if axes_units is None:
+                    file_units = dict.fromkeys(
+                        "xyz",
+                        _axes_unit_from_file(
+                            ij.get("unit"), f"the ImageJ metadata in '{path}'"
+                        ),
+                    )
 
         # --- Step 2: open the zarr store outside the context manager so that
         #     the dask array can be lazily evaluated later ---------------------
@@ -6765,23 +6829,13 @@ class ZarrNii:
         if axes_order == "ZYX":
             scale = {"z": spacing_z, "y": spacing_y, "x": spacing_x}
             translation = {"z": 0.0, "y": 0.0, "x": 0.0}
-            axes_units_dict = {
-                "z": axes_unit,
-                "y": axes_unit,
-                "x": axes_unit,
-            }
         else:  # XYZ
             scale = {"x": spacing_x, "y": spacing_y, "z": spacing_z}
             translation = {"x": 0.0, "y": 0.0, "z": 0.0}
-            axes_units_dict = {
-                "x": axes_unit,
-                "y": axes_unit,
-                "z": axes_unit,
-            }
 
         # Use the caller-supplied override when provided (already validated above),
         # otherwise fall back to the unit derived from the file metadata.
-        final_axes_units = axes_units if axes_units is not None else axes_units_dict
+        final_axes_units = axes_units if axes_units is not None else file_units
 
         if name is None:
             name = os.path.basename(path)

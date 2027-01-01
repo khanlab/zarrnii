@@ -5,6 +5,8 @@ ZarrNii stores spatial values in mm. Each writer has to convert from
 To cover a new format, add a line to ``FORMATS``.
 """
 
+import warnings
+
 import dask.array as da
 import ngff_zarr as nz
 import numpy as np
@@ -142,3 +144,116 @@ def test_ome_zarr_file_without_units_is_read_as_um(tmp_path):
 
     zooms = ZarrNii.from_ome_zarr(path).get_zooms(axes_order="ZYX")
     assert_allclose(zooms, ZOOMS_MM_ZYX)
+
+
+def _write_ome_tif(path, units):
+    """Write voxel sizes of 1.6, 0.0018 and 0.004 (x, y, z) with the given units."""
+    tifffile = pytest.importorskip("tifffile")
+    tifffile.imwrite(
+        path,
+        np.zeros(SHAPE_ZYX, dtype=np.uint16),
+        photometric="minisblack",
+        ome=True,
+        metadata={
+            "axes": "ZYX",
+            "PhysicalSizeX": 1.6,
+            "PhysicalSizeY": 0.0018,
+            "PhysicalSizeZ": 0.004,
+            **{f"PhysicalSize{ax}Unit": unit for ax, unit in units.items()},
+        },
+    )
+
+
+def _write_imaris(path, unit):
+    """Write voxel sizes of 1.6, 1.8 and 4 (x, y, z) with the given unit."""
+    h5py = pytest.importorskip("h5py")
+    _make_image("micrometer", 1000.0).to_imaris(path)
+    with h5py.File(path, "r+") as f:
+        attrs = f["DataSetInfo/Image"].attrs
+        del attrs["Unit"]
+        if unit is not None:
+            attrs["Unit"] = np.array([c.encode() for c in unit])
+
+
+def _scale_xyz(znimg):
+    assert {znimg.ngff_image.axes_units[ax] for ax in "xyz"} == {"millimeter"}
+    return [znimg.scale[ax] for ax in "xyz"]
+
+
+@pytest.mark.parametrize("axes_order", ["ZYX", "XYZ"])
+def test_ome_tif_uses_the_unit_of_each_axis(tmp_path, axes_order):
+    path = str(tmp_path / "image.ome.tif")
+    _write_ome_tif(path, {"X": "µm", "Y": "mm", "Z": "mm"})
+
+    znimg = ZarrNii.from_ome_tif(path, axes_order=axes_order)
+
+    assert_allclose(_scale_xyz(znimg), [0.0016, 0.0018, 0.004])
+
+
+@pytest.mark.parametrize(
+    "units, expected",
+    [
+        ({}, [1.6e-3, 1.8e-6, 4e-6]),
+        ({"X": "nm"}, [1.6e-6, 1.8e-6, 4e-6]),
+        ({"Z": "mm"}, [1.6e-3, 1.8e-6, 4e-3]),
+    ],
+)
+def test_ome_tif_axis_without_unit_is_um(tmp_path, units, expected):
+    path = str(tmp_path / "image.ome.tif")
+    _write_ome_tif(path, units)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        znimg = ZarrNii.from_ome_tif(path)
+
+    assert_allclose(_scale_xyz(znimg), expected)
+
+
+def test_ome_tif_warns_for_an_unknown_unit(tmp_path):
+    path = str(tmp_path / "image.ome.tif")
+    _write_ome_tif(path, {"X": "µm", "Y": "pixel", "Z": "mm"})
+
+    with pytest.warns(UserWarning, match="'pixel' of PhysicalSizeYUnit"):
+        znimg = ZarrNii.from_ome_tif(path)
+
+    assert_allclose(_scale_xyz(znimg), [0.0016, 1.8e-6, 0.004])
+
+
+@pytest.mark.parametrize(
+    "unit, mm", [("um", 1e-3), ("µm", 1e-3), ("mm", 1.0), ("nm", 1e-6), (None, 1e-3)]
+)
+def test_imaris_uses_the_unit_in_the_file(tmp_path, unit, mm):
+    path = str(tmp_path / "image.ims")
+    _write_imaris(path, unit)
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        znimg = ZarrNii.from_imaris(path)
+
+    assert_allclose(_scale_xyz(znimg), np.array([1.6, 1.8, 4.0]) * mm, rtol=1e-3)
+
+
+def test_imaris_warns_for_an_unknown_unit(tmp_path):
+    path = str(tmp_path / "image.ims")
+    _write_imaris(path, "furlong")
+
+    with pytest.warns(UserWarning, match="'furlong' of the Imaris file"):
+        znimg = ZarrNii.from_imaris(path)
+
+    assert_allclose(_scale_xyz(znimg), [0.0016, 0.0018, 0.004], rtol=1e-3)
+
+
+def test_axes_units_overrides_the_units_in_the_file(tmp_path):
+    """The units in the files are not recognised, but there is no warning."""
+    tif, ims = str(tmp_path / "image.ome.tif"), str(tmp_path / "image.ims")
+    _write_ome_tif(tif, {"X": "pixel", "Y": "pixel", "Z": "pixel"})
+    _write_imaris(ims, "furlong")
+    axes_units = {"x": "millimeter", "y": "meter", "z": "nanometer"}
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        from_tif = ZarrNii.from_ome_tif(tif, axes_units=axes_units)
+        from_ims = ZarrNii.from_imaris(ims, axes_units=axes_units)
+
+    assert_allclose(_scale_xyz(from_tif), [1.6, 1.8, 4e-9])
+    assert_allclose(_scale_xyz(from_ims), [1.6, 1800.0, 4e-6], rtol=1e-3)
