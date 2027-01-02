@@ -4138,7 +4138,7 @@ requires-dist = [
     { name = "mkdocs-material", marker = "extra == 'dev'", specifier = ">=9.5.50" },
     { name = "mkdocstrings", marker = "extra == 'dev'", specifier = ">=0.27.0" },
     { name = "mkdocstrings-python", marker = "extra == 'dev'", specifier = ">=1.13.0" },
-    { name = "ngff-zarr", extras = ["cli", "dask-image", "itk", "tensorstore", "validate"], specifier = ">=0.34.0" },
+    { name = "ngff-zarr", extras = ["cli", "dask-image", "itk", "tensorstore", "validate"], specifier = ">=0.34.0,<0.37" },
     { name = "nibabel", specifier = ">=5.2.0" },
     { name = "numpy", specifier = ">=1.26.4" },
     { name = "ome-zarr", specifier = ">=0.21.0" },
