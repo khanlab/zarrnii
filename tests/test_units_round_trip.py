@@ -13,8 +13,12 @@ import numpy as np
 import pytest
 from numpy.testing import assert_allclose
 
-from zarrnii import ZarrNii
-from zarrnii.core import _convert_spatial_unit_to_mm, _normalize_ngff_image_to_mm
+from zarrnii import ZarrNii, density_from_points
+from zarrnii.core import (
+    VALID_AXES_UNITS,
+    _convert_spatial_unit_to_mm,
+    _normalize_ngff_image_to_mm,
+)
 
 # A different voxel size and shape on each axis, so that swapped axes also fail
 SHAPE_ZYX = (16, 24, 32)
@@ -92,18 +96,105 @@ def test_imaris_file_extents_are_in_um(tmp_path, unit, per_mm, axes_order):
 
 
 def test_imaris_converts_each_axis_from_its_own_unit(tmp_path):
-    """from_ngff_image doesn't convert to mm, so the units can be anything."""
-    ngff_image = nz.NgffImage(
-        data=da.zeros((1, *SHAPE_ZYX), dtype=np.uint16),
-        dims=["c", "z", "y", "x"],
-        scale={"c": 1.0, "z": 4000.0, "y": 1.8, "x": 0.0016},
-        translation={"c": 0.0, "z": 0.0, "y": 0.0, "x": 0.0},
-        axes_units={"z": "nanometer", "y": "micrometer"},  # none for x: mm
-    )
+    """Units set by hand are not converted to mm, so they can be anything."""
+    znimg = _make_image(None, 1.0)
+    znimg.ngff_image.scale = {"c": 1.0, "z": 4000.0, "y": 1.8, "x": 0.0016}
+    znimg.ngff_image.axes_units = {"z": "nanometer", "y": "micrometer"}  # x: mm
     path = str(tmp_path / "image.ims")
-    ZarrNii.from_ngff_image(ngff_image).to_imaris(path)
+    znimg.to_imaris(path)
 
     assert_allclose(_imaris_voxel_sizes_zyx(path), [4.0, 1.8, 1.6], rtol=0, atol=1e-4)
+
+
+def _make_ngff_image(units, mm_per_unit):
+    """An image at (0.01, 0.02, 0.03) mm (z, y, x), with the given unit on each axis."""
+    data = np.zeros((1, *SHAPE_ZYX), dtype=np.uint16)
+    data[0, 5, 6, 7] = 100
+    origin_mm = (0.01, 0.02, 0.03)
+    return nz.NgffImage(
+        data=da.from_array(data),
+        dims=["c", "z", "y", "x"],
+        scale={"c": 1.0}
+        | {d: s / f for d, s, f in zip("zyx", ZOOMS_MM_ZYX, mm_per_unit)},
+        translation={"c": 0.0}
+        | {d: t / f for d, t, f in zip("zyx", origin_mm, mm_per_unit)},
+        axes_units=units,
+    )
+
+
+MIXED_UNITS = ({"z": "nanometer", "y": "micrometer"}, (1e-6, 1e-3, 1.0))  # x: mm
+MICROMETERS = (dict.fromkeys("zyx", "micrometer"), (1e-3, 1e-3, 1e-3))
+MILLIMETERS = (dict.fromkeys("zyx", "millimeter"), (1.0, 1.0, 1.0))
+
+
+def test_from_ngff_image_converts_to_mm():
+    ngff_image = _make_ngff_image(*MIXED_UNITS)
+    ngff_image.channel_names = ["DAPI"]
+    original_scale = dict(ngff_image.scale)
+
+    znimg = ZarrNii.from_ngff_image(ngff_image)
+
+    assert_allclose([znimg.scale[d] for d in "zyx"], ZOOMS_MM_ZYX)
+    assert_allclose([znimg.translation[d] for d in "zyx"], [0.01, 0.02, 0.03])
+    assert znimg.ngff_image.channel_names == ["DAPI"]
+    # The image that was passed in is not changed
+    assert ngff_image.scale == original_scale
+    assert ngff_image.axes_units == MIXED_UNITS[0]
+
+
+@pytest.mark.parametrize("ext, writer, reader", FORMATS)
+def test_from_ngff_image_round_trip(tmp_path, ext, writer, reader):
+    path = str(tmp_path / f"image{ext}")
+    getattr(ZarrNii.from_ngff_image(_make_ngff_image(*MIXED_UNITS)), writer)(path)
+
+    zooms = getattr(ZarrNii, reader)(path).get_zooms(axes_order="ZYX")
+    assert_allclose(zooms, ZOOMS_MM_ZYX, rtol=0, atol=1e-6)
+
+
+def test_density_from_points_is_the_same_for_um_and_mm():
+    points = np.array([[0.03, 0.02, 0.01], [0.0412, 0.0308, 0.03]])  # x, y, z in mm
+    in_um, in_mm = (
+        density_from_points(points, ZarrNii.from_ngff_image(_make_ngff_image(*units)))
+        for units in (MICROMETERS, MILLIMETERS)
+    )
+
+    assert in_mm.data.sum().compute() == 2
+    np.testing.assert_array_equal(in_um.data.compute(), in_mm.data.compute())
+    assert_allclose(in_um.get_affine_matrix(), in_mm.get_affine_matrix())
+
+
+def test_create_mip_is_the_same_for_um_and_mm():
+    (mips_um, slabs_um), (mips_mm, slabs_mm) = (
+        ZarrNii.from_ngff_image(_make_ngff_image(*units)).create_mip(
+            slab_thickness_um=20.0, slab_spacing_um=20.0, return_slabs=True
+        )
+        for units in (MICROMETERS, MILLIMETERS)
+    )
+
+    assert len(slabs_mm) > 1
+    assert [(s["start_idx"], s["end_idx"]) for s in slabs_um] == [
+        (s["start_idx"], s["end_idx"]) for s in slabs_mm
+    ]
+    for mip_um, mip_mm in zip(mips_um, mips_mm):
+        assert_allclose(mip_um.compute(), mip_mm.compute())
+
+
+@pytest.mark.parametrize("unit", sorted(VALID_AXES_UNITS))
+def test_every_valid_unit_can_be_converted(unit):
+    assert _convert_spatial_unit_to_mm(1.0, unit) > 0
+
+
+@pytest.mark.parametrize(
+    "unit, mm",
+    [("centimeter", 10.0), ("angstrom", 1e-7), ("inch", 25.4), ("kilometer", 1e6)],
+)
+def test_from_darr_converts_other_units(unit, mm):
+    znimg = ZarrNii.from_darr(
+        da.zeros((1, *SHAPE_ZYX)),
+        spacing=(1.0, 2.0, 3.0),
+        axes_units=dict.fromkeys("zyx", unit),
+    )
+    assert_allclose(_scale_xyz(znimg), np.array([3.0, 2.0, 1.0]) * mm)
 
 
 def test_missing_unit_means_mm():

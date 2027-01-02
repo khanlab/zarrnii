@@ -56,6 +56,7 @@ every import path:
 | Import method | Source unit if not specified | Action on import |
 |---|---|---|
 | `from_darr` | (caller-provided `axes_units`) | converts non-mm → mm |
+| `from_ngff_image` | from `axes_units`, `"millimeter"` if it has none | converts non-mm → mm |
 | `from_ome_zarr` | from OME-Zarr metadata, `"micrometer"` if it has none | converts non-mm → mm |
 | `from_nifti` | from NIfTI header | converts non-mm → mm |
 | `from_ome_tif` | `"micrometer"` default | converts non-mm → mm |
@@ -68,7 +69,7 @@ file:
 | Export method | Unit in the file |
 |---|---|
 | `to_ome_zarr` (`.ome.zarr`, `.ozx`) | as in `axes_units`, i.e. mm |
-| `to_nifti` | mm (as in `axes_units` with `convert_units_to_mm=False`) |
+| `to_nifti` | mm |
 | `to_imaris` | µm |
 | `to_tiff_stack` | none (voxel sizes are not written) |
 

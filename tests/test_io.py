@@ -1055,7 +1055,8 @@ def test_to_nifti_preserve_original_units():
     znimg = ZarrNii.from_ome_zarr("test_preserve_um.ome.zarr")
 
     # After import normalization, scale is in mm: 3.6 µm → 0.0036 mm.
-    nifti_img = znimg.to_nifti(convert_units_to_mm=False)
+    with pytest.warns(DeprecationWarning, match="convert_units_to_mm"):
+        nifti_img = znimg.to_nifti(convert_units_to_mm=False)
 
     # Affine should reflect the mm-normalized value (0.0036 mm).
     expected_scale = 3.6 * 1e-3
