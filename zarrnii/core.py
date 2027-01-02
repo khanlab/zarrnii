@@ -3671,7 +3671,8 @@ class ZarrNii:
             as_ref: If True, creates empty dask array with correct shape/metadata
                 without loading actual image data (memory efficient for templates)
             zooms: Target voxel spacing as (x, y, z) in mm. Only valid when
-                as_ref=True. Adjusts shape and affine accordingly
+                as_ref=True. The shape is adjusted to the whole voxels that fit
+                in the image, and the origin is kept
 
         Returns:
             ZarrNii instance containing NIfTI data and spatial metadata. If the
@@ -3732,42 +3733,34 @@ class ZarrNii:
 
         in_zooms = file_zooms = np.array(nifti_img.header.get_zooms())
 
-        # Adjust shape and affine if zooms are provided
+        # Adjust shape and voxel sizes if zooms are provided
         if zooms is not None:
-            scaling_factor = in_zooms / zooms
-            new_shape = [
-                int(np.floor(shape[0] * scaling_factor[2])),  # Z
-                int(np.floor(shape[1] * scaling_factor[1])),  # Y
-                int(np.floor(shape[2] * scaling_factor[0])),  # X
-            ]
-            # create affine by specifying orientation, scale and translation
-            affine_matrix = _axcodes2aff(orientation, zooms, affine_matrix[:3, 3])
-            in_zooms = zooms
+            if len(shape) > 4:
+                raise ValueError("`zooms` can only be used with 3D or 4D NIfTI files.")
+            # Whole voxels that fit in the extent of the image along i, j and k.
+            # The small margin is for the float32 voxel sizes of the header.
+            n_voxels = np.array(shape[:3]) * in_zooms[:3] / np.asarray(zooms)
+            new_shape = (
+                *(max(1, int(n)) for n in np.floor(n_voxels + 1e-3)),
+                *shape[3:],
+            )
+            in_zooms = np.asarray(zooms)
         else:
             new_shape = shape
 
         if as_ref:
             # Create an empty dask array with the adjusted shape
-            # Already add channel dimension here
-            darr = da.zeros((1, *new_shape), chunks=chunks, dtype="float32")
-
-            # Mark that we already added channel dimension
-            has_channel_dim = True
-
+            darr = da.zeros(new_shape, chunks=chunks, dtype="float32")
         else:
             # Load the NIfTI data and convert to a dask array
             array = nifti_img.get_fdata()
             darr = da.from_array(array, chunks=chunks)
-            has_channel_dim = False
 
         # NIfTI uses XYZ ordering, but we need to handle channels
         # For 4D NIfTI: XYZC (4th dim is channels, analogous to CZYX in OME-Zarr)
         original_ndim = len(darr.shape)
 
-        if has_channel_dim:
-            # Already has channel dimension from as_ref, don't modify
-            pass
-        elif original_ndim == 3:
+        if original_ndim == 3:
             # 3D data: add channel dimension -> (c, z, y, x) or (c, x, y, z)
             darr = darr[np.newaxis, ...]
             # If axes_order is to ultimately be ZYX, transpose spatial XYZ to ZYX

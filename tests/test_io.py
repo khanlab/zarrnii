@@ -87,7 +87,7 @@ def test_from_nifti_as_ref_with_zooms(nifti_nib):
     orig_zooms = np.sqrt((nib_orig.affine[:3, :3] ** 2).sum(axis=0))
     scaling_factor = orig_zooms / target_zooms
     expected_shape = [
-        int(np.floor(nib_orig.shape[i] * scaling_factor[2 - i])) for i in range(3)
+        int(np.floor(nib_orig.shape[i] * scaling_factor[i])) for i in range(3)
     ]
 
     assert znimg_ref.shape == (1,) + tuple(expected_shape)
