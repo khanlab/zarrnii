@@ -26,6 +26,7 @@ import inspect
 import os
 import typing
 import warnings
+from dataclasses import replace
 from typing import Any, Callable, Dict, List, Literal, Optional, Tuple, Union
 
 import dask.array as da
@@ -1104,12 +1105,49 @@ def save_ngff_image_with_ome_zarr(
                 pass
 
 
+# Conversion factors to millimeters, for every unit in VALID_AXES_UNITS
+_MM_PER_UNIT = {
+    "yoctometer": 1e-21,
+    "zeptometer": 1e-18,
+    "attometer": 1e-15,
+    "femtometer": 1e-12,
+    "picometer": 1e-9,
+    "angstrom": 1e-7,
+    "nanometer": 1e-6,
+    "micrometer": 1e-3,
+    "millimeter": 1.0,
+    "centimeter": 10.0,
+    "decimeter": 100.0,
+    "meter": 1e3,
+    "hectometer": 1e5,
+    "kilometer": 1e6,
+    "megameter": 1e9,
+    "gigameter": 1e12,
+    "terameter": 1e15,
+    "petameter": 1e18,
+    "exameter": 1e21,
+    "zettameter": 1e24,
+    "yottameter": 1e27,
+    "inch": 25.4,
+    "foot": 304.8,
+    "yard": 914.4,
+    "mile": 1609344.0,
+    "parsec": 3.0856775814913673e19,
+    # Also support alternative names
+    "mm": 1.0,
+    "um": 1e-3,
+    "micron": 1e-3,
+    "nm": 1e-6,
+    "m": 1e3,
+}
+
+
 def _convert_spatial_unit_to_mm(value: float, from_unit: Optional[str]) -> float:
     """Convert a spatial measurement from one unit to millimeters.
 
     Args:
         value: The numerical value to convert
-        from_unit: The source unit (e.g., 'micrometer', 'meter', 'millimeter', 'nanometer').
+        from_unit: The source unit, any of ``VALID_AXES_UNITS`` (e.g., 'micrometer').
             ``None`` means millimeter, as everywhere in ZarrNii.
 
     Returns:
@@ -1126,29 +1164,15 @@ def _convert_spatial_unit_to_mm(value: float, from_unit: Optional[str]) -> float
         >>> _convert_spatial_unit_to_mm(2.5, 'millimeter')
         2.5
     """
-    # Conversion factors to millimeters
-    conversion_factors = {
-        "meter": 1000.0,
-        "millimeter": 1.0,
-        "micrometer": 0.001,
-        "nanometer": 0.000001,
-        # Also support alternative names
-        "mm": 1.0,
-        "um": 0.001,
-        "micron": 0.001,
-        "nm": 0.000001,
-        "m": 1000.0,
-    }
-
     unit_lower = from_unit.lower() if from_unit else "millimeter"
 
-    if unit_lower not in conversion_factors:
+    if unit_lower not in _MM_PER_UNIT:
         raise ValueError(
             f"Unsupported spatial unit: '{from_unit}'. "
-            f"Supported units are: {', '.join(sorted(set(conversion_factors.keys())))}"
+            f"Supported units are: {', '.join(sorted(_MM_PER_UNIT))}"
         )
 
-    return value * conversion_factors[unit_lower]
+    return value * _MM_PER_UNIT[unit_lower]
 
 
 # Unit names used in OME-TIFF, ImageJ and Imaris files
@@ -1286,6 +1310,7 @@ def _normalize_ngff_image_to_mm(ngff_image: "nz.NgffImage") -> "nz.NgffImage":
     unchanged.
 
     This function is called at every import path (:meth:`ZarrNii.from_darr`,
+    :meth:`ZarrNii.from_ngff_image`,
     :meth:`ZarrNii.from_ome_zarr`, :meth:`ZarrNii.from_nifti`,
     :meth:`ZarrNii.from_ome_tif`) to enforce the invariant that **all internal
     spatial coordinates are stored in mm**.
@@ -1325,12 +1350,11 @@ def _normalize_ngff_image_to_mm(ngff_image: "nz.NgffImage") -> "nz.NgffImage":
                 new_translation[ax] = new_translation[ax] * factor
             new_units[ax] = "millimeter"
 
-    return nz.NgffImage(
-        data=ngff_image.data,
-        dims=ngff_image.dims,
+    # Keeps all other fields, such as axes_orientations and channel_names
+    return replace(
+        ngff_image,
         scale=new_scale,
         translation=new_translation,
-        name=ngff_image.name,
         axes_units=new_units,
     )
 
@@ -3101,17 +3125,24 @@ class ZarrNii:
         """
         Create ZarrNii from an existing NgffImage.
 
+        The spatial scale and translation are converted to millimeters, using
+        the unit of each axis. *ngff_image* itself is not changed.
+
         Args:
-            ngff_image: NgffImage to wrap
+            ngff_image: NgffImage to wrap. Spatial axes without a unit in
+                ``axes_units`` are in millimeters.
             axes_order: Spatial axes order for NIfTI compatibility
             xyz_orientation: Anatomical orientation string in XYZ axes order
             omero: Optional omero metadata object
 
         Returns:
             ZarrNii instance
+
+        Raises:
+            ValueError: If the unit of a spatial axis is not supported
         """
         return cls(
-            ngff_image=ngff_image,
+            ngff_image=_normalize_ngff_image_to_mm(ngff_image),
             axes_order=axes_order,
             xyz_orientation=xyz_orientation,
             _omero=omero,
@@ -5405,10 +5436,9 @@ class ZarrNii:
                 - .nii: Uncompressed NIfTI
                 - .nii.gz: Compressed NIfTI (recommended)
                 If None, returns nibabel image object without saving
-            convert_units_to_mm: If True (default), converts spatial units to
-                millimeters. If False, preserves the original units from the
-                OME-Zarr metadata. Supported source units: meter, micrometer,
-                millimeter, nanometer.
+            convert_units_to_mm: Deprecated. ZarrNii stores spatial values in
+                millimeters, so ``False`` has no effect unless ``axes_units``
+                was changed by hand.
 
         Returns:
             If filename is None: nibabel.Nifti1Image object
@@ -5425,7 +5455,7 @@ class ZarrNii:
             - Supports multi-channel data via 4th dimension (XYZC ordering)
             - Channel labels are saved in NIfTI header extensions as JSON
             - Spatial transformations are converted to NIfTI affine format
-            - By default, converts spatial units to millimeters (NIfTI standard)
+            - Spatial units are millimeters (NIfTI standard)
             - Sets NIfTI header xyzt_units appropriately
 
         Examples:
@@ -5435,9 +5465,6 @@ class ZarrNii:
             >>> # Get nibabel object without saving
             >>> nifti_img = znii.to_nifti()
             >>> print(nifti_img.shape)
-
-            >>> # Preserve original units (e.g., micrometers)
-            >>> znii.to_nifti("output.nii.gz", convert_units_to_mm=False)
 
             >>> # Save multi-channel data with channel labels preserved
             >>> znii.to_nifti("multichannel.nii.gz")
@@ -5450,6 +5477,14 @@ class ZarrNii:
             Large images will be computed in memory during conversion.
             Consider downsampling or cropping first for very large datasets.
         """
+        if not convert_units_to_mm:
+            warnings.warn(
+                "convert_units_to_mm is deprecated and will be removed: ZarrNii "
+                "stores spatial values in millimeters.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+
         # Get data and dimensions
         data = self.data.compute()
 

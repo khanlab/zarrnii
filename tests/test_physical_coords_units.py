@@ -100,7 +100,7 @@ class TestConvertPhysicalCoordsUnits:
 
         with pytest.raises(ValueError, match="Unsupported spatial unit"):
             _convert_physical_coords_units(
-                (1.0, 2.0, 3.0), {"x": "parsec", "y": "mm", "z": "mm"}, None
+                (1.0, 2.0, 3.0), {"x": "furlong", "y": "mm", "z": "mm"}, None
             )
 
 
