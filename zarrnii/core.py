@@ -3715,6 +3715,9 @@ class ZarrNii:
               always stored in millimeters.  NIfTI files that declare mm units are
               stored as-is; files with other spatial units (e.g. micron, meter) are
               automatically converted to mm on import.
+            - Only the scale, translation and orientation of the affine are kept.
+              A warning is given if this moves the image, e.g. because the affine
+              is oblique.
         """
         if not as_ref and zooms is not None:
             raise ValueError("`zooms` can only be used when `as_ref=True`.")
@@ -3727,7 +3730,7 @@ class ZarrNii:
         # infer orientation from the affine
         orientation = _affine_to_orientation(affine_matrix)
 
-        in_zooms = np.array(nifti_img.header.get_zooms())
+        in_zooms = file_zooms = np.array(nifti_img.header.get_zooms())
 
         # Adjust shape and affine if zooms are provided
         if zooms is not None:
@@ -3830,6 +3833,16 @@ class ZarrNii:
             scale[dim] = float(in_zooms[j])
             translation[dim] = float(affine_matrix[world_row, 3])
             axes_units[dim] = omezarr_unit
+
+        # Only the voxel sizes, origin and orientation of the affine are kept
+        _warn_if_affine_not_kept(
+            nifti_img.affine,
+            orientation,
+            file_zooms[:3],
+            shape[:3],
+            _convert_spatial_unit_to_mm(1.0, omezarr_unit),
+            path,
+        )
 
         # Create NgffImage and normalize spatial metadata to mm.
         if name is None:
@@ -8943,6 +8956,44 @@ def _axcodes2aff(axcodes, scale, translate, labels=None):
         aff[out_idx, p] = translate[in_idx]
     aff[p, p] = 1.0
     return aff
+
+
+def _warn_if_affine_not_kept(
+    affine: np.ndarray,
+    orientation: str,
+    zooms: np.ndarray,
+    spatial_shape: Tuple[int, ...],
+    mm_per_unit: float,
+    path: Union[str, bytes],
+) -> None:
+    """Warn if voxel sizes, origin and orientation don't describe an affine.
+
+    They can't describe a rotation or shear, so an oblique image ends up in a
+    different place. Warns if any corner voxel of the image moves by more than a
+    tenth of the smallest voxel size.
+
+    Args:
+        affine: The 4x4 affine of the NIfTI file.
+        orientation: Orientation string of the affine.
+        zooms: Voxel sizes along i, j and k, from the header.
+        spatial_shape: Number of voxels along i, j and k.
+        mm_per_unit: Size of the spatial unit of the file, in mm.
+        path: Path of the file, for the warning.
+    """
+    rebuilt = _axcodes2aff(orientation, scale=zooms, translate=(0, 0, 0))
+    difference = affine[:3, :3] - rebuilt[:3, :3]
+    corners = np.array(list(np.ndindex(2, 2, 2))) * (np.array(spatial_shape) - 1)
+    error = np.linalg.norm(corners @ difference.T, axis=1).max()
+    if error > 0.1 * np.min(zooms):
+        warnings.warn(
+            f"The affine of '{path}' can't be kept, because it is oblique or "
+            "doesn't match the voxel sizes in the header. Only the voxel sizes, "
+            "origin and orientation are used, which moves the corners of the image "
+            f"by up to {error * mm_per_unit:.3g} mm. Resample the image to an "
+            "axis-aligned grid to avoid this.",
+            UserWarning,
+            stacklevel=3,
+        )
 
 
 def _axcodes2flips(axcodes, labels=None):
