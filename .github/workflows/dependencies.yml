@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   update-dependencies:
@@ -38,7 +39,7 @@ jobs:
         uv run pytest -v
 
     - name: Create Pull Request
-      uses: peter-evans/create-pull-request@v5
+      uses: peter-evans/create-pull-request@v8
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         commit-message: 'chore: update dependencies'
@@ -53,3 +54,21 @@ jobs:
         branch: update-dependencies
         delete-branch: true
         base: main
+
+    # Without this, a failure is easy to miss, as no pull request is opened
+    - name: Report failure in an issue
+      if: failure()
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        title="Weekly dependency update fails"
+        body="The [Update Dependencies workflow]($RUN_URL) failed with the latest versions of the dependencies."
+        number=$(gh issue list --state open --limit 1000 --json number,title \
+          --jq "map(select(.title == \"$title\"))[0].number // empty")
+        if [ -n "$number" ]; then
+          gh issue comment "$number" --body "$body"
+        else
+          gh issue create --title "$title" --body "$body"
+        fi
